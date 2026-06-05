@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WotLK 3.3.5a Tank BiS Optimizer (ChromieCraft)</title>
+<style>
+  :root {
+    --bg: #14110d; --panel: #1d1a14; --edge: #3a3424; --ink: #e8e0cc;
+    --dim: #9c9277; --accent: #d4a017; --accent2: #7ec8e3; --bad: #c0504d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 14px/1.5 system-ui, sans-serif;
+  }
+  header { padding: 18px 22px 10px; border-bottom: 1px solid var(--edge); }
+  h1 { margin: 0; font-size: 20px; color: var(--accent); letter-spacing: .3px; }
+  header p { margin: 4px 0 0; color: var(--dim); font-size: 13px; }
+  .wrap { display: grid; grid-template-columns: 340px 1fr; gap: 0; min-height: calc(100vh - 70px); }
+  .controls { padding: 16px 18px; border-right: 1px solid var(--edge); }
+  .out { padding: 16px 18px; overflow: auto; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+  .tab {
+    flex: 1; padding: 9px 0; text-align: center; cursor: pointer;
+    background: var(--panel); border: 1px solid var(--edge); border-radius: 6px;
+    color: var(--dim); font-weight: 600;
+  }
+  .tab.active { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+  label { display: block; margin: 12px 0 4px; color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
+  select, input[type=text], input[type=number] {
+    width: 100%; padding: 7px 8px; background: #100d09; color: var(--ink);
+    border: 1px solid var(--edge); border-radius: 5px; font: inherit;
+  }
+  .checks { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+  .checks label { margin: 0; display: flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--ink); }
+  .checks input { width: auto; }
+  .pala-only { display: none; }
+  body.pala .pala-only { display: block; }
+  body.pala label.pala-only { display: flex; }
+  /* the unhittable checkboxes live in .checks, whose `.checks label` rule (higher
+     specificity) would otherwise force them visible on the DK tab too */
+  .checks label.pala-only { display: none; }
+  body.pala .checks label.pala-only { display: flex; }
+  /* dk-only: shown by default (DK tab), hidden on the Prot tab */
+  body.pala .dk-only { display: none; }
+  body.pala .checks label.dk-only { display: none; }
+  button#run {
+    margin-top: 16px; width: 100%; padding: 11px; font-size: 15px; font-weight: 700;
+    background: var(--accent); color: var(--bg); border: 0; border-radius: 6px; cursor: pointer;
+  }
+  button#run:disabled { opacity: .5; cursor: wait; }
+  #status { margin-top: 10px; min-height: 18px; color: var(--accent2); font-size: 12px; }
+  pre {
+    margin: 0; white-space: pre; font: 13px/1.45 ui-monospace, "Cascadia Code", Menlo, monospace;
+    color: var(--ink);
+  }
+  #progress { color: var(--accent2); margin-bottom: 10px; }
+  #progress:empty { display: none; }
+  .tree { border: 1px solid var(--edge); border-radius: 6px; padding: 8px 10px; background: #100d09; font-size: 13px; }
+  .tree .phase { margin: 2px 0; }
+  .tree .phase > label { color: var(--ink); font-weight: 600; text-transform: none; letter-spacing: 0; margin: 4px 0 2px; display: flex; align-items: center; gap: 6px; }
+  .tree .raid { margin: 1px 0 1px 18px; }
+  .tree .raid > label { color: var(--ink); font-weight: 500; text-transform: none; letter-spacing: 0; margin: 0; display: flex; align-items: center; gap: 6px; }
+  .tree .opts { margin: 0 0 3px 34px; display: flex; flex-wrap: wrap; gap: 2px 12px; color: var(--dim); }
+  .tree .opts label { margin: 0; text-transform: none; letter-spacing: 0; font-size: 12px; color: var(--dim); display: inline-flex; align-items: center; gap: 4px; }
+  /* "Hardmode" parent sits at the raid-option level (34px, like 10/25); its per-boss
+     children are indented one step deeper (50px) so the hierarchy reads clearly. */
+  .tree .hmhead { margin: 2px 0 0 34px; }
+  .tree .hmhead label { margin: 0; text-transform: none; letter-spacing: 0; font-size: 12px; color: var(--ink); display: inline-flex; align-items: center; gap: 5px; }
+  .tree .hmboss { margin: 0 0 4px 50px; padding-left: 8px; border-left: 1px solid var(--edge); display: flex; flex-wrap: wrap; gap: 2px 10px; }
+  .tree .hmboss label { margin: 0; text-transform: none; letter-spacing: 0; font-size: 11px; color: var(--dim); display: inline-flex; align-items: center; gap: 3px; }
+  .tree input { width: auto; }
+  .tree .dim { color: var(--dim); font-size: 11px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  .two label { margin-top: 12px; }
+  input:disabled { opacity: .45; }
+  .hint { color: var(--dim); font-size: 11px; margin-top: 3px; }
+  .err { color: var(--bad); }
+  a { color: var(--accent2); }
+</style>
+</head>
+<body>
+<header>
+  <h1>WotLK 3.3.5a Tank BiS Optimizer</h1>
+  <p>Blood DK &amp; Protection Paladin gear optimizers for ChromieCraft, running entirely in your browser. Mechanics are the exact server formulas; item data is the live DB.</p>
+</header>
+
+<div class="wrap">
+  <div class="controls">
+    <div class="tabs">
+      <div class="tab active" data-mod="dk">Blood DK</div>
+      <div class="tab" data-mod="pala">Prot Paladin</div>
+    </div>
+
+    <label>Content (phases, raids &amp; difficulty)</label>
+    <div id="raidtree" class="tree">loading…</div>
+
+    <label>Race</label>
+    <select id="race"></select>
+
+    <label>Objective</label>
+    <select id="objective">
+      <option value="survival" selected>survival (EH + avoidance)</option>
+      <option value="eh">pure effective health</option>
+    </select>
+
+    <div class="two">
+      <div><label>Hit goal (%)</label><input type="number" id="hit" value="8" step="0.5" min="0"></div>
+      <div><label>Expertise goal</label><input type="number" id="exp" value="26" step="1" min="0"></div>
+    </div>
+    <div class="two">
+      <div><label>Avoidance weight</label><input type="number" id="avoidW" value="0.6" step="0.05" min="0" max="1"></div>
+      <div><label>Threat weight</label><input type="number" id="threatW" value="0.3" step="0.05" min="0" max="1"></div>
+    </div>
+
+    <label>Thoroughness (random restarts)</label>
+    <input type="number" id="restarts" value="20" min="4" max="80" step="2">
+    <div class="hint">Higher = better builds, slower. CLI default is 40; 20 is a good browser balance.</div>
+
+    <div class="checks">
+      <label><input type="checkbox" id="raidBuffs" checked> Raid buffs</label>
+      <label><input type="checkbox" id="noPvp"> No PvP gear</label>
+      <label><input type="checkbox" id="noGems"> No gems</label>
+      <label><input type="checkbox" id="noSets"> No set bonuses</label>
+      <label><input type="checkbox" id="jcGems"> JC gems</label>
+      <label><input type="checkbox" id="noProf"> No professions</label>
+      <label class="pala-only"><input type="checkbox" id="unhittable"> Unhittable (Holy Shield up)</label>
+      <label class="pala-only"><input type="checkbox" id="unhittableNoHs"> Unhittable (no Holy Shield)</label>
+      <label class="dk-only"><input type="checkbox" id="unhittableDk"> Unhittable (avoidance cap)</label>
+      <label><input type="checkbox" id="cott"> Chill of the Throne (-20% dodge)</label>
+    </div>
+
+    <label>Professions (max 2; none = optimizer picks)</label>
+    <div id="profs" class="checks"></div>
+
+    <label>Require set (e.g. 898:4)</label>
+    <input type="text" id="requireSet" placeholder="optional">
+
+    <label>Lock item by name</label>
+    <input type="text" id="lock" placeholder="optional, e.g. Inevitable Defeat">
+
+    <button id="run" disabled>Loading runtime ...</button>
+    <div id="status"></div>
+  </div>
+
+  <div class="out">
+    <pre id="progress"></pre>
+    <pre id="output">Pick the content you raid (phases, raids, sizes, difficulty) on the left and press Run.
+
+First run downloads the Python runtime (~6 MB) and item data (~2 MB), then
+caches them. The optimization runs locally, in parallel across your CPU cores;
+expect a few seconds (longer at higher restarts or with more content enabled).</pre>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let activeMod = "dk";
+let busy = false;
+let TAX = null;                 // taxonomy {raids_by_phase, raid_taxonomy}
+
+const POOL_SIZE = Math.min(8, Math.max(1, (navigator.hardwareConcurrency || 4) - 1));
+const pool = [];
+const resolvers = new Map();
+let nextId = 1;
+let readyCount = 0;
+
+function makeWorker() {
+  const slot = { w: new Worker("worker.js") };
+  slot.w.onmessage = (e) => {
+    const m = e.data;
+    if (m.type === "ready") {
+      readyCount++;
+      $("status").textContent = `ready (${readyCount}/${POOL_SIZE} workers)`;
+      if (readyCount === 1) loadTaxonomy();
+      return;
+    }
+    if (m.type === "status") { if (readyCount === 0) $("status").textContent = m.msg; return; }
+    if (m.type === "tick") { stageTick(m.stage, m.label); return; }
+    const r = resolvers.get(m.id);
+    if (!r) return;
+    resolvers.delete(m.id);
+    if (m.type === "error") r.reject(new Error(m.text));
+    else if (m.type === "taxonomyDone") r.resolve(JSON.parse(m.tax));
+    else if (m.type === "setupDone") r.resolve(JSON.parse(m.plan));
+    else if (m.type === "evalDone") r.resolve(JSON.parse(m.scores));
+    else if (m.type === "finalizeDone") r.resolve(m.text);
+  };
+  return slot;
+}
+function rpc(slot, msg) {
+  return new Promise((resolve, reject) => {
+    const id = nextId++;
+    resolvers.set(id, { resolve, reject });
+    slot.w.postMessage({ id, ...msg });
+  });
+}
+for (let i = 0; i < POOL_SIZE; i++) pool.push(makeWorker());
+
+// races per class (DKs can be any race; paladins limited to 4). "Auto" = optimize.
+const RACE_LIST = {
+  dk: ["human", "orc", "dwarf", "nightelf", "undead", "tauren", "gnome", "troll", "bloodelf", "draenei"],
+  pala: ["human", "dwarf", "draenei", "bloodelf"],
+};
+const RACE_LABEL = { human: "Human", orc: "Orc", dwarf: "Dwarf", nightelf: "Night Elf", undead: "Undead", tauren: "Tauren", gnome: "Gnome", troll: "Troll", bloodelf: "Blood Elf", draenei: "Draenei" };
+function fillRaces() {
+  const sel = $("race"), cur = sel.value, list = RACE_LIST[activeMod];
+  sel.innerHTML = `<option value="auto">Auto (optimize race)</option>`
+    + list.map(r => `<option value="${r}">${RACE_LABEL[r]}</option>`).join("");
+  sel.value = (cur === "auto" || list.includes(cur)) ? cur : "auto";
+}
+fillRaces();
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    activeMod = tab.dataset.mod;
+    document.body.classList.toggle("pala", activeMod === "pala");
+    fillRaces();
+  };
+});
+
+(() => {  // unhittable modes are mutually exclusive
+  const a = $("unhittable"), b = $("unhittableNoHs");
+  a.addEventListener("change", () => { if (a.checked) b.checked = false; });
+  b.addEventListener("change", () => { if (b.checked) a.checked = false; });
+})();
+
+// Chill of the Throne defaults on when ICC content is enabled; user can override.
+let cottManual = false;
+$("cott").addEventListener("change", () => { cottManual = true; });
+function syncCott() { if (!cottManual && $("m_icc")) $("cott").checked = $("m_icc").checked; }
+
+// ---- content tree --------------------------------------------------------
+const PHASE_ORDER = ["prenaxx", "preuld", "uld", "trial", "icc"];
+const PHASE_LABEL = { prenaxx: "Phase 0", preuld: "Phase 1", uld: "Phase 2", trial: "Phase 3", icc: "Phase 4" };
+const PHASE_TIER = { prenaxx: 1, preuld: 1, uld: 2, trial: 3, icc: 4 };
+const PHASE_DEFAULT = { prenaxx: true, preuld: true, uld: true, trial: false, icc: false };
+const rkey = (r) => r.replace(/[^a-z0-9]/gi, "");
+let PHASE_DEFS = [];
+
+async function loadTaxonomy() {
+  try {
+    TAX = await rpc(pool[0], { op: "taxonomy", mod: "dk_tank_optimizer", bundle: "data/dk_bundle.pkl" });
+    PHASE_DEFS = PHASE_ORDER.map(k => ({ key: k, label: PHASE_LABEL[k], tier: PHASE_TIER[k], raids: raidEntries(TAX.raids_by_phase[k] || []) }));
+    buildTree();
+    buildProfs();
+    $("run").disabled = false; $("run").textContent = "Run";
+  } catch (e) { $("status").textContent = "taxonomy load failed: " + e.message; }
+}
+
+// Expand a phase's raid names into UI rows: each raid -> a "std" row (sizes/heroic),
+// plus a sibling "<Raid> Hardmodes" row (sizes + per-boss) if it has hardmode loot.
+function raidEntries(raidNames) {
+  const out = [];
+  for (const r of raidNames) {
+    const tx = TAX.raid_taxonomy[r] || { sizes: [10, 25], modes: ["normal"], hardmode_bosses: [] };
+    out.push({ label: r, key: rkey(r), dataRaid: r, role: "std", sizes: tx.sizes, heroic: tx.modes.includes("heroic") });
+    if (tx.hardmode_bosses.length)
+      out.push({ label: r + " Hardmodes", key: rkey(r) + "HM", dataRaid: r, role: "hm", sizes: tx.sizes, bosses: tx.hardmode_bosses });
+  }
+  return out;
+}
+
+function buildTree() {
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  let h = "";
+  for (const p of PHASE_DEFS) {
+    const on = PHASE_DEFAULT[p.key] ? "checked" : "";
+    h += `<div class="phase"><label><input type="checkbox" id="m_${p.key}" ${on}> ${esc(p.label)}</label>`;
+    for (const ent of p.raids) {
+      const k = ent.key;
+      h += `<div class="raid"><label><input type="checkbox" id="r_${k}" checked> ${esc(ent.label)}</label>`;
+      h += `<div class="opts">`;
+      for (const sz of ent.sizes) h += `<label><input type="checkbox" id="s_${k}_${sz}" checked> ${sz}-man</label>`;
+      if (ent.role === "std" && ent.heroic) h += `<label><input type="checkbox" id="h_${k}"> heroic</label>`;
+      h += `</div>`;
+      if (ent.role === "hm") {
+        h += `<div class="hmboss">`;
+        for (const bz of ent.bosses) h += `<label><input type="checkbox" id="hb_${k}_${bz}" checked> ${esc(bz)}</label>`;
+        h += `</div>`;
+      }
+      h += `</div>`;
+    }
+    h += `</div>`;
+  }
+  $("raidtree").innerHTML = h;
+  $("raidtree").addEventListener("change", refreshTreeEnabled);
+  refreshTreeEnabled();
+}
+
+// grey out + disable a phase's children when its master is off, and a raid row's
+// size/heroic/boss boxes when that row (or its phase) is off. Inherits down.
+function refreshTreeEnabled() {
+  for (const p of PHASE_DEFS) {
+    const m = $("m_" + p.key);
+    if (!m) continue;
+    const phaseOn = m.checked;
+    for (const ent of p.raids) {
+      const k = ent.key;
+      const re = $("r_" + k);
+      if (re) re.disabled = !phaseOn;
+      const rowOn = phaseOn && re && re.checked;
+      for (const sz of ent.sizes) { const el = $(`s_${k}_${sz}`); if (el) el.disabled = !rowOn; }
+      const hh = $("h_" + k); if (hh) hh.disabled = !rowOn;
+      for (const bz of (ent.bosses || [])) { const el = $(`hb_${k}_${bz}`); if (el) el.disabled = !rowOn; }
+    }
+  }
+  document.querySelectorAll("#raidtree input").forEach(i => {
+    const lab = i.closest("label"); if (lab) lab.style.opacity = i.disabled ? "0.4" : "";
+  });
+  syncCott();
+}
+
+// profession checkboxes (max 2; disabled when "No professions" is set)
+function refreshProfs() {
+  const c = $("profs"); if (!c) return;
+  const noP = $("noProf").checked;
+  const checked = [...c.querySelectorAll(".prof:checked")];
+  c.querySelectorAll(".prof").forEach(i => { i.disabled = noP || (!i.checked && checked.length >= 2); });
+  c.querySelectorAll("label").forEach(l => { const i = l.querySelector("input"); if (i) l.style.opacity = i.disabled ? "0.4" : ""; });
+}
+function buildProfs() {
+  $("profs").innerHTML = (TAX.professions || []).map(p =>
+    `<label><input type="checkbox" class="prof" value="${p}"> ${p}</label>`).join("");
+  $("profs").addEventListener("change", refreshProfs);
+  $("noProf").addEventListener("change", refreshProfs);
+  refreshProfs();
+}
+
+function buildSpec() {
+  const master = {};
+  for (const p of PHASE_DEFS) master[p.key] = $("m_" + p.key) && $("m_" + p.key).checked;
+  const tiers = new Set();
+  for (const p of PHASE_DEFS) if (master[p.key]) tiers.add(p.tier);
+  const prenaxx = !!(master.prenaxx && !master.preuld && tiers.has(1));
+  const raids = {};
+  const get = (dr) => raids[dr] || (raids[dr] = { sizes: [], heroic: false, hardmodeBosses: [], hardmodeSizes: [] });
+  for (const p of PHASE_DEFS) {
+    if (!master[p.key]) continue;
+    for (const ent of p.raids) {
+      const k = ent.key;
+      if (!($("r_" + k) && $("r_" + k).checked)) continue;
+      const sizes = ent.sizes.filter(sz => $(`s_${k}_${sz}`) && $(`s_${k}_${sz}`).checked);
+      if (!sizes.length) continue;
+      const r = get(ent.dataRaid);
+      if (ent.role === "std") {
+        r.sizes = sizes;
+        r.heroic = !!($("h_" + k) && $("h_" + k).checked);
+      } else {  // hardmode sibling
+        r.hardmodeSizes = sizes;
+        r.hardmodeBosses = ent.bosses.filter(bz => $(`hb_${k}_${bz}`) && $(`hb_${k}_${bz}`).checked);
+      }
+    }
+  }
+  // drop raids that ended up contributing nothing
+  for (const dr of Object.keys(raids)) {
+    const r = raids[dr];
+    if (!r.sizes.length && !r.hardmodeBosses.length) delete raids[dr];
+  }
+  const label = "CUSTOM POOL: " + (Object.keys(raids).join(", ") || "non-raid only");
+  return { tiers: [...tiers], prenaxx, raids, label };
+}
+
+// weights follow the chosen objective: survival uses both; "pure EH" ignores
+// avoidance (greyed to 0) but still weights threat for a sane weapon pick.
+function objectiveChanged() {
+  const eh = $("objective").value === "eh";
+  $("avoidW").value = eh ? "0" : "0.6";
+  $("avoidW").disabled = eh;
+  $("threatW").value = "0.3";
+}
+$("objective").addEventListener("change", objectiveChanged);
+
+function buildArgv() {
+  const a = [];
+  a.push("--objective", $("objective").value);
+  a.push("--hit-pct", $("hit").value || "8");
+  a.push("--expertise", $("exp").value || "26");
+  a.push("--avoid-weight", $("avoidW").value || "0");
+  a.push("--threat-weight", $("threatW").value || "0");
+  a.push("--restarts", String(parseInt($("restarts").value || "20", 10)));
+  if ($("raidBuffs").checked) a.push("--raid-buffs");
+  if ($("noPvp").checked) a.push("--no-pvp");
+  if ($("noGems").checked) a.push("--no-gems");
+  if ($("noSets").checked) a.push("--no-sets");
+  if ($("jcGems").checked) a.push("--jc-gems");
+  if ($("noProf").checked) a.push("--no-professions");
+  else {
+    const profs = [...document.querySelectorAll("#profs .prof:checked")].map(i => i.value).slice(0, 2);
+    if (profs.length) a.push("--professions", profs.join(","));
+  }
+  const rs = $("requireSet").value.trim(); if (rs) a.push("--require-set", rs);
+  const lock = $("lock").value.trim(); if (lock) a.push("--lock", lock);
+  if (activeMod === "pala") {
+    if ($("unhittable").checked || $("unhittableNoHs").checked) a.push("--unhittable");
+    if ($("unhittableNoHs").checked) a.push("--bonus-block-pct", "0");
+  } else {
+    if ($("unhittableDk").checked) a.push("--unhittable");   // DK: avoidance cap (no block)
+  }
+  if ($("cott").checked) a.push("--cott");                    // Chill of the Throne (-20% dodge)
+  // race is handled by optimizeWithRaces (Auto sweeps all), not here
+  return a;
+}
+
+// ---- progress panel ------------------------------------------------------
+const BAR_W = 22;
+function bar(done, total) {
+  if (!total) return " ".repeat(BAR_W + 2);
+  const f = Math.max(0, Math.min(BAR_W, Math.round(BAR_W * done / total)));
+  return "[" + "█".repeat(f) + "░".repeat(BAR_W - f) + "]";
+}
+let prog = null, progTimer = null;
+function startRun() { prog = { stages: {}, order: [], detail: "", notes: [], t0: performance.now() }; if (progTimer) clearInterval(progTimer); progTimer = setInterval(render, 250); }
+function endRun() { if (progTimer) { clearInterval(progTimer); progTimer = null; } prog = null; $("progress").textContent = ""; }
+function stageBegin(k, label, total) { prog.stages[k] = { label, total, done: 0, status: "active", t0: performance.now() }; if (!prog.order.includes(k)) prog.order.push(k); render(); }
+function stageTick(k, detail) { const s = prog && prog.stages[k]; if (s) s.done++; if (prog && detail) prog.detail = detail; render(); }
+function stageEnd(k, note) { const s = prog && prog.stages[k]; if (s) { s.status = "done"; s.sec = (performance.now() - s.t0) / 1000; } if (prog && note) prog.notes.push(note); if (prog) prog.detail = ""; render(); }
+function render() {
+  if (!prog) return;
+  const L = [];
+  for (const k of prog.order) {
+    const s = prog.stages[k];
+    const w = s.total ? String(s.total).length : 0;
+    const cnt = s.total ? `${String(s.done).padStart(w)}/${s.total}` : "";
+    const tail = s.status === "done" ? `✓ ${s.sec.toFixed(1)}s` : (s.total ? "" : "…");
+    L.push(`  ${s.label.padEnd(20)} ${bar(s.done, s.total)} ${cnt.padStart(7)}  ${tail}`.replace(/\s+$/, ""));
+  }
+  if (prog.detail) L.push(`     → ${prog.detail}`);
+  for (const n of prog.notes) L.push(`  · ${n}`);
+  L.push(`  ${((performance.now() - prog.t0) / 1000).toFixed(1)}s elapsed · ${pool.length} workers`);
+  $("progress").textContent = L.join("\n");
+}
+
+// ---- selection (mirrors main()) + worker map -----------------------------
+const sortDescStable = (s) => s.map((_, i) => i).sort((i, j) => (s[j] - s[i]) || (i - j));
+const firstArgmax = (s) => { let w = 0; for (let k = 1; k < s.length; k++) if (s[k] > s[w]) w = k; return w; };
+function chunk(arr, n) { const out = []; const sz = Math.ceil(arr.length / n) || 1; for (let i = 0; i < arr.length; i += sz) out.push(arr.slice(i, i + sz)); return out; }
+async function mapWorkers(tasks) {
+  const results = new Array(tasks.length); let next = 0;
+  await Promise.all(pool.map(async (slot) => { while (next < tasks.length) { const i = next++; results[i] = await rpc(slot, { op: "eval", ...tasks[i] }); } }));
+  return results;
+}
+
+// run one full funnel (setup -> rank -> reopt -> food) for the given argv; returns
+// the winning combo/food and a comparable score. No finalize. `tag` prefixes the
+// progress labels (used to show which race in an Auto sweep).
+async function setupAll(mod, bundle, argv, spec) {
+  const plans = await Promise.all(pool.map(s => rpc(s, { op: "setupPool", mod, bundle, argv, spec: JSON.stringify(spec) })));
+  return plans[0];
+}
+async function runFunnel(mod, bundle, argv, spec, tag) {
+  if (prog) { prog.notes = []; }
+  stageBegin("setup", tag + "preparing item pool", 0);
+  const plan = await setupAll(mod, bundle, argv, spec);
+  const combos = plan.combos;
+  stageEnd("setup", `${combos.length} profession set${combos.length > 1 ? "s" : ""}`);
+
+  stageBegin("rank", tag + "ranking professions", combos.length);
+  const rankRes = await mapWorkers(chunk(combos, pool.length).map(c => ({ combos: JSON.stringify(c), foodKey: plan.defaultFoodKey, restarts: plan.rankRestarts, stage: "rank" })));
+  const top = sortDescStable(rankRes.flat()).slice(0, plan.profSweepTop).map(i => combos[i]);
+  stageEnd("rank", `top sets: ${top.slice(0, 3).map(c => c.length ? c.join("+") : "none").join(", ")}${top.length > 3 ? ", …" : ""}`);
+
+  stageBegin("reopt", tag + "refining top sets", top.length);
+  const reoptRes = await mapWorkers(chunk(top, pool.length).map(c => ({ combos: JSON.stringify(c), foodKey: plan.defaultFoodKey, restarts: plan.sweepRestarts, stage: "reopt" })));
+  const reoptScores = reoptRes.flat();
+  const wi = firstArgmax(reoptScores);
+  const winner = top[wi];
+  let winFood = plan.defaultFoodKey, score = reoptScores[wi];
+  stageEnd("reopt", `winner: ${winner.length ? winner.join("+") : "none"}`);
+
+  if (plan.foodKeys.length > 1) {
+    stageBegin("food", tag + "optimizing food", plan.foodKeys.length);
+    const fs = (await mapWorkers(plan.foodKeys.map(fk => ({ combos: JSON.stringify([winner]), foodKey: fk, restarts: plan.restarts, stage: "food" })))).map(r => r[0]);
+    const fi = firstArgmax(fs);
+    winFood = plan.foodKeys[fi]; score = fs[fi];
+    stageEnd("food", `food: ${winFood}`);
+  }
+  return { winner, winFood, score };
+}
+
+// optimize across a race set; if more than one, run the full funnel per race
+// (full simulation) and keep the best by score, then finalize it.
+async function optimizeWithRaces(mod, bundle, baseArgv, spec, races) {
+  let best = null, bestArgv = null;
+  for (let i = 0; i < races.length; i++) {
+    const r = races[i];
+    const argv = r ? baseArgv.concat(["--race", r]) : baseArgv;
+    const tag = races.length > 1 ? `[${RACE_LABEL[r] || r} ${i + 1}/${races.length}] ` : "";
+    const res = await runFunnel(mod, bundle, argv, spec, tag);
+    if (!best || res.score > best.score) { best = { ...res, race: r }; bestArgv = argv; }
+  }
+  if (races.length > 1) {  // re-establish the winning race's context before finalizing
+    if (prog) prog.notes = [`best race: ${RACE_LABEL[best.race] || best.race}`];
+    stageBegin("resetup", "preparing best race", 0);
+    await setupAll(mod, bundle, bestArgv, spec);
+    stageEnd("resetup");
+  }
+  stageBegin("report", "rendering report", 0);
+  const text = await rpc(pool[0], { op: "finalize", winner: JSON.stringify(best.winner), foodKey: best.winFood });
+  stageEnd("report");
+  return text;
+}
+
+$("run").onclick = async () => {
+  if (busy || !TAX) return;
+  busy = true; $("run").disabled = true; $("run").textContent = "Optimizing …";
+  $("output").textContent = ""; $("output").classList.remove("err");
+  const bundle = activeMod === "dk" ? "data/dk_bundle.pkl" : "data/pala_bundle.pkl";
+  const mod = activeMod === "dk" ? "dk_tank_optimizer" : "prot_pala_optimizer";
+  const spec = buildSpec();
+  const argv = buildArgv();
+  const race = $("race").value;
+  const races = (race === "auto") ? RACE_LIST[activeMod].slice() : [race];
+  const t0 = performance.now();
+  try {
+    startRun();
+    const text = await optimizeWithRaces(mod, bundle, argv, spec, races);
+    const secs = ((performance.now() - t0) / 1000).toFixed(1);
+    endRun();
+    $("output").textContent = text || "(no output)";
+    $("status").textContent = `done in ${secs}s (${pool.length} workers)`;
+  } catch (err) {
+    endRun();
+    $("output").textContent = "Error:\n" + (err && err.message ? err.message : String(err));
+    $("output").classList.add("err");
+    $("status").textContent = "error";
+  } finally { busy = false; $("run").disabled = false; $("run").textContent = "Run"; }
+};
+</script>
+</body>
+</html>
