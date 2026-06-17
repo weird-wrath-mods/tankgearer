@@ -1,0 +1,140 @@
+====================================================================================
+ Prot Paladin Tank BiS - PHASE: (UNGATED)
+====================================================================================
+ Professions + food: professions=Jewelcrafting+Engineering
+ Enchants (optimized per slot):
+   head     Mind Amplification Dish
+   shoulder Inscription of the Pinnacle (PvP)
+   back     Enchant Cloak - Mighty Armor
+   chest    Enchant Chest - Super Health
+   wrist    Enchant Bracers - Major Stamina
+   hands    Reticulated Armor Webbing
+   legs     Jormungar Leg Reinforcements
+   feet     Enchant Boots - Greater Fortitude
+ Bloodelf profile: BaseHP 6934, base stam 143/str 148/agi 92, hp x1
+   stam x1.145, str x1.150, body-armor x1.12, dmg taken x0.884
+   +30% block (Holy Shield), block-value x1.3 (Redoubt), +6 expertise
+Slot     Item                            iLvl  Stam Armor Def Dge Pry Blk Hit Exp Res Str
+------------------------------------------------------------------------------------
+head     Broken Ram Skull Helm            277   298  2239 122 106   0   0  85   0   0 149
+neck     Bile-Encrusted Medallion         277   171   756  54  46   0   0   0   0   0 102
+shoulder Raging Behemoth's Shoulderplate  277   215  2067   0   0   0   0  74   0   0 139
+back     Sentinel's Winter Cloak          264   154   737  48  48   0   0   0   0   0  90
+chest    Cataclysmic Chestguard           264   297  3817 108   0   0   0   0  82   0 123
+wrist    Gargoyle Spit Bracers            264   154  1869  48  42   0   0   0   0   0  82
+hands    Sanctified Lightsworn Handguard  277   222  2871  90   0   0   0  69   0   0 103
+waist    Verdigris Chain Belt             264   247  2143  63   0  63   0   0   0   0 120
+legs     Pillars of Might                 264   297  3500   0  69  77   0   0   0   0 162
+feet     Grinning Skull Greatboots        277   240  1895  90  82   0   0   0  61   0 103
+finger   Ashen Band of Endless Courage    277   160   840  59  59   0   0  55   0   0  68
+finger   Devium's Eternally Cold Ring     277   171   756  54  46   0   0   0   0   0 102
+trinket  Sindragosa's Flawless Fang       277   258     0   0   0   0   0   0   0   0   0
+trinket  The Black Heart                  200   126  2469   0   0   0   0   0   0   0   0
+mainhand Mithrios, Bronzebeard's Legacy   284   149     0  56   0  48   0   0  42   0  64
+offhand  Icecrown Glacial Wall            277   171  9262  54   0  46   0   0   0   0 102
+relic    Libram of Valiance               245     0     0   0   0   0   0   0   0   0  70
+------------------------------------------------------------------------------------
+
+CONSTRAINTS
+  Hit           8.63%   (min 8.00%)        [OK ]
+  Expertise    28.57    (goal 26, soft)      [OK  ]
+  Crit immune   7.04%   (need 5.6%: def 6.88 + resil 0.16)  [OK ]
+              defense skill = 572  (540 = uncrittable by defense alone)
+
+AVOIDANCE (dodge/parry/miss post-DR; block has no DR; Holy Shield shown separately)
+  Dodge  20.72%   Parry  14.94%   Miss   9.96%   Block  11.88% (+30% Holy Shield)
+  char sheet (PRE-DR): Dodge  23.28%   Parry  17.05%   Miss  11.88%
+  (parry DR cap 47.0 < dodge cap 88.1, so optimal dodge > parry by design)
+
+UNHITTABLE / BLOCK CAP (vs level-83 boss combat table)
+  miss+dodge+parry+block (char, incl. Holy Shield) =  87.51%   (need 102.10% to block-cap)
+  combat-table coverage (after boss skill reduction) =  85.41%   (100% = unhittable)  [not block-capped]
+  short by 14.59% coverage -> ~239 more block rating (or dodge/parry/def) needed
+
+SURVIVAL
+  Health            49,707
+  Armor             39,604   (70.42% physical mitigation vs lvl 83)
+  Block value        1,833   (flat reduction on every blocked hit)
+  Effective HP     190,004   (HP x armor x dmg-taken)
+
+SET BONUSES: none active (individual items outscored completing a set;
+  tier proc bonuses are not scored - use --require-set SID:N to force one)
+
+GEMS (sockets matched for socket bonus where worthwhile)
+  head     Broken Ram Skull Helm           M:Austere+R:Sovereign (bonus)
+  neck     Bile-Encrusted Medallion        R:Solid (no bonus)
+  shoulder Raging Behemoth's Shoulderplat  Y:Solid+R:Solid (no bonus)
+  back     Sentinel's Winter Cloak         Y:Solid (no bonus)
+  chest    Cataclysmic Chestguard          Y:Solid+B:Solid+R:Solid (no bonus)
+  wrist    Gargoyle Spit Bracers           Y:Solid (no bonus)
+  hands    Sanctified Lightsworn Handguar  Y:Solid (no bonus)
+  waist    Verdigris Chain Belt            R:Solid+B:Solid+P:Solid (no bonus)
+  legs     Pillars of Might                R:Solid+Y:Solid+B:Solid (no bonus)
+  feet     Grinning Skull Greatboots       Y:Solid+B:Solid (no bonus)
+  finger   Ashen Band of Endless Courage   Y:Solid (no bonus)
+  finger   Devium's Eternally Cold Ring    R:Solid (no bonus)
+  mainhand Mithrios, Bronzebeard's Legacy  B:Solid (bonus)
+  offhand  Icecrown Glacial Wall           R:Solid (no bonus)
+  Meta: Austere Earthsiege Diamond ACTIVE (1 red, 22 blue gems; needs >=1 red + >=2 blue) -> +32 stam +2% armor
+
+PROCS / USE EFFECTS (stat procs averaged into stats above; others informational)
+  finger   Ashen Band of Endless Courage   Icecrown - Reputation Ring - Tank Path, Item - Icecrown Reputation Ring Tank Trigger ~35%
+  trinket  Sindragosa's Flawless Fang      Aegis of Dalaran
+  trinket  The Black Heart                 Coliseum 5 Tank Trinket ~35%
+  offhand  Icecrown Glacial Wall           Block Value 168
+  relic    Libram of Valiance              Item - Paladin T9 Retribution Relic (Seal of Vengeance) ~35%
+
+ALTERNATES (per-slot ranking with other slots fixed; % of BiS combined survival)
+  - if a not-quite-BiS item drops, anything in this list is a meaningful pickup.
+  head        BiS   Broken Ram Skull Helm                   iL277
+  head        - 1.8%  Landsoul's Horned Greathelm             iL277
+  head        -47.3%  Sanctified Lightsworn Faceguard         iL277
+  neck        BiS   Bile-Encrusted Medallion                iL277
+  neck        - 1.1%  Noose of Malachite                      iL277
+  neck        - 1.2%  Lana'thel's Chain of Flagellation       iL277
+  shoulder    BiS   Raging Behemoth's Shoulderplates        iL277
+  shoulder    - 0.5%  Scalpel-Sharpening Shoulderguards       iL264
+  shoulder    - 0.6%  Spaulders of the Blood Princes          iL264
+  back        BiS   Sentinel's Winter Cloak                 iL264
+  back        - 0.3%  Royal Crimson Cloak                     iL277
+  back        - 0.6%  Magni's Resolution                      iL272
+  chest       BiS   Cataclysmic Chestguard                  iL264
+  chest       - 2.1%  Sanctified Lightsworn Chestguard        iL277
+  chest       - 2.9%  Chestplate of the Towering Monstrosity  iL258
+  wrist       BiS   Gargoyle Spit Bracers                   iL264
+  wrist       - 0.6%  Bracers of Dark Reckoning               iL277
+  wrist       - 0.6%  Polar Bear Claw Bracers                 iL277
+  hands       BiS   Sanctified Lightsworn Handguards        iL277
+  hands       - 2.0%  Festering Fingerguards                  iL264
+  hands       - 2.4%  Sanctified Lightsworn Gauntlets         iL277
+  waist       BiS   Verdigris Chain Belt                    iL264
+  waist       - 0.4%  Belt of Broken Bones                    iL277
+  waist       - 0.6%  Coldwraith Links                        iL277
+  legs        BiS   Pillars of Might                        iL264
+  legs        - 0.7%  Legguards of Lost Hope                  iL277
+  legs        - 1.1%  Sanctified Lightsworn Legguards         iL277
+  feet        BiS   Grinning Skull Greatboots               iL277
+  feet        - 0.7%  Bone Drake's Enameled Boots             iL264
+  feet        - 1.1%  Treads of Impending Resurrection        iL284
+  finger[0]   BiS   Ashen Band of Endless Courage           iL277
+  finger[0]   - 0.8%  Ashen Band of Unmatched Courage         iL268
+  finger[0]   - 1.6%  Abomination's Bloody Ring               iL264
+  finger[1]   BiS   Devium's Eternally Cold Ring            iL277
+  finger[1]   - 0.7%  Devium's Eternally Cold Ring            iL264
+  finger[1]   - 0.8%  Ashen Band of Unmatched Courage         iL268
+  trinket[0]  BiS   Sindragosa's Flawless Fang              iL277
+  trinket[0]  - 0.7%  Corroded Skeleton Key                   iL264
+  trinket[0]  - 0.7%  Sindragosa's Flawless Fang              iL264
+  trinket[1]  BiS   The Black Heart                         iL200
+  trinket[1]  - 2.1%  Corroded Skeleton Key                   iL264
+  trinket[1]  - 2.1%  Sindragosa's Flawless Fang              iL264
+  mainhand    BiS   Mithrios, Bronzebeard's Legacy          iL284
+  mainhand    - 2.4%  Havoc's Call, Blade of Lordaeron Kings  iL284
+  mainhand    - 2.4%  Mithrios, Bronzebeard's Legacy          iL271
+  offhand     BiS   Icecrown Glacial Wall                   iL277
+  offhand     - 1.1%  Wrathful Gladiator's Shield Wall        iL270
+  offhand     - 1.2%  Neverending Winter                      iL264
+  relic       BiS   Libram of Valiance                      iL245
+  relic       - 0.7%  Brutal Gladiator's Libram of Fortitude  iL159
+  relic       - 0.7%  Brutal Gladiator's Libram of Vengeance  iL159
+

@@ -28,7 +28,7 @@ PYDIR = os.path.join(HERE, "py")
 DATA = os.path.join(HERE, "data")
 
 # optimizer sources copied verbatim from tools/ (single source of truth)
-SOURCES = ["dk_tank_optimizer.py", "prot_pala_optimizer.py", "enchants.py"]
+SOURCES = ["dk_tank_optimizer.py", "prot_pala_optimizer.py", "tank_core.py", "enchants.py"]
 
 sys.path.insert(0, TOOLS)
 
@@ -130,8 +130,30 @@ def build_for(mod_name, out_name):
           f"{len(phase_map)} phase-mapped", file=sys.stderr)
 
 
+def write_version():
+    """Write web/version.json with a content hash of every asset the worker fetches (the copied
+    py/ sources + the data/ bundles + worker.js). index.html reads this and spawns workers as
+    worker.js?v=<hash>, which is carried onto every py/bundle fetch -- so each deploy that changes
+    any of these files automatically busts the browser cache, and nothing changes if nothing did."""
+    import glob
+    import hashlib
+    import json
+    files = sorted(glob.glob(os.path.join(PYDIR, "*.py"))
+                   + glob.glob(os.path.join(DATA, "*.pkl"))
+                   + [os.path.join(HERE, "worker.js")])
+    h = hashlib.sha256()
+    for fp in files:
+        with open(fp, "rb") as f:
+            h.update(f.read())
+    v = h.hexdigest()[:12]
+    with open(os.path.join(HERE, "version.json"), "w") as f:
+        json.dump({"v": v}, f)
+    print(f"wrote version.json (v={v})", file=sys.stderr)
+
+
 if __name__ == "__main__":
     copy_sources()
     build_for("dk_tank_optimizer", "dk_bundle.pkl")
     build_for("prot_pala_optimizer", "pala_bundle.pkl")
+    write_version()
     print("build complete", file=sys.stderr)

@@ -15,6 +15,8 @@ import pickle
 import sys
 import types
 
+import tank_core
+
 _BUNDLES = {}  # path -> unpickled bundle (cache; bundles are read-only)
 
 
@@ -61,12 +63,14 @@ def _install_stubs(mod, bundle, allowed=None):
                 if min_q <= it.quality <= max_q and min_ilvl <= it.ilvl <= max_ilvl
                 and (allowed is None or it.entry in allowed)]
 
-    mod._cached_parse = lambda sql, tag, key_extra, fn: fn()
-    mod.parse_items = parse_items
-    mod.parse_gems = lambda *a, **k: bundle["gems_all"]
-    mod.apply_item_spells = lambda items, spell_path, proc_uptime=0.35: items  # pre-applied
-    mod.resolve_socket_bonuses = lambda items, enchants: None                  # pre-resolved
-    mod.ENCH.build_catalog = lambda recipes: bundle["ench_catalog"]
+    # The disk readers now live in (and are called from inside) tank_core, so patch
+    # them on the tank_core module, not on the class module.
+    tank_core._cached_parse = lambda sql, tag, key_extra, fn: fn()
+    tank_core.parse_items = parse_items
+    tank_core.parse_gems = lambda *a, **k: bundle["gems_all"]
+    tank_core.apply_item_spells = lambda items, spell_path, proc_uptime=0.35: items  # pre-applied
+    tank_core.resolve_socket_bonuses = lambda items, enchants: None                  # pre-resolved
+    tank_core.ENCH.build_catalog = lambda recipes: bundle["ench_catalog"]
 
 
 _STAGES = ["ranking professions", "refining top sets", "optimizing food"]
@@ -77,7 +81,7 @@ def _install_progress(mod, progress):
     identical to the stock _pmap at jobs<=1 (serial, order-preserving), so output
     is unchanged; only progress callbacks are added. Each phase makes exactly three
     _pmap calls (rank, reopt, food), labelled in order."""
-    orig_eval = mod._eval_setup
+    orig_eval = tank_core._eval_setup
     state = {"i": 0}
 
     def pmap(tasks, jobs):
@@ -90,7 +94,7 @@ def _install_progress(mod, progress):
             progress(f"{label} {k + 1}/{n}")
         return out
 
-    mod._pmap = pmap
+    tank_core._pmap = pmap
 
 
 def run(mod_name, bundle_path, argv, progress=None):
@@ -203,13 +207,13 @@ def _do_setup(mod, bundle, argv, allowed, label_override):
     opts = _parse_argv(argv)
 
     cap = {}
-    orig_pmap = mod._pmap
+    orig_pmap = tank_core._pmap
 
     def cap_pmap(tasks, jobs):
         cap["combos"] = [t[0] for t in tasks]   # rank stage: one task per combo
         raise _StopCapture()
 
-    mod._pmap = cap_pmap
+    tank_core._pmap = cap_pmap
     sys.argv = [mod.__name__, "--jobs", "1"] + argv
     try:
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
@@ -217,7 +221,7 @@ def _do_setup(mod, bundle, argv, allowed, label_override):
     except (_StopCapture, SystemExit):
         pass
     finally:
-        mod._pmap = orig_pmap
+        tank_core._pmap = orig_pmap
 
     combos = cap.get("combos", [()])
     foods = dict(mod.ENCH.FOODS) if opts["raid_buffs"] else {"no food": {}}
@@ -290,7 +294,7 @@ def eval_combos(combos_json, food_key, restarts, progress=None):
     food_stats = s["foods"][food_key]
     out = []
     for c in json.loads(combos_json):
-        out.append(mod._eval_setup((tuple(c), food_stats, int(restarts)))[0])
+        out.append(tank_core._eval_setup((tuple(c), food_stats, int(restarts)))[0])
         if progress is not None:
             progress("+".join(c) if c else "none")   # report which combo finished
     return json.dumps(out)
@@ -301,16 +305,16 @@ def finalize(winner_combo_json, food_key):
     per-phase report text exactly (incl. alternates and the trial note)."""
     s = _SESSION
     mod = s["mod"]
-    mp = mod._MP
+    mp = tank_core._MP
     winner = tuple(json.loads(winner_combo_json))
     food_stats = s["foods"][food_key]
-    _, lo, eff, chosen = mod._eval_setup((winner, food_stats, s["restarts"]))
+    _, lo, eff, chosen = tank_core._eval_setup((winner, food_stats, s["restarts"]))
 
     alts = {}
     if s["alternates"] > 0:
-        fpools = mod.filter_pools(mp["pools"], winner, exempt=mp["locked"])
-        alts = mod.alternates_for_loadout(lo, fpools, mp["prof"], mp["cfg"], mp["setdata"],
-                                          eff, locks=mp["locks"], n=s["alternates"])
+        fpools = tank_core.filter_pools(mp["pools"], winner, exempt=mp["locked"])
+        alts = tank_core.alternates_for_loadout(lo, fpools, mp["prof"], mp["cfg"], mp["setdata"],
+                                                eff, locks=mp["locks"], n=s["alternates"])
 
     note = (f"professions={'+'.join(winner) if winner else 'none'}"
             + (f"; food={food_key}" if s["raid_buffs"] else ""))

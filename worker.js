@@ -8,8 +8,14 @@
 
 importScripts("https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js");
 
-const PY_FILES = ["enchants.py", "dk_tank_optimizer.py", "prot_pala_optimizer.py", "runner.py"];
+const PY_FILES = ["tank_core.py", "enchants.py", "dk_tank_optimizer.py", "prot_pala_optimizer.py", "runner.py"];
 const BUNDLES = ["data/dk_bundle.pkl", "data/pala_bundle.pkl"];
+
+// Cache-busting: index.html spawns us as worker.js?v=<build-hash>; carry that v onto every
+// py/bundle fetch so a new deploy invalidates them all automatically. (The Pyodide CDN URL is
+// already version-pinned in its path.)
+const V = new URLSearchParams(self.location.search).get("v") || "";
+const bust = (u) => V ? u + (u.includes("?") ? "&" : "?") + "v=" + encodeURIComponent(V) : u;
 
 let pyodide = null;
 let runner = null;
@@ -22,11 +28,11 @@ async function boot() {
   pyodide.FS.mkdir("/work/data");
   postMessage({ type: "status", msg: "fetching optimizer code ..." });
   for (const name of PY_FILES) {
-    pyodide.FS.writeFile("/work/" + name, await (await fetch("py/" + name)).text());
+    pyodide.FS.writeFile("/work/" + name, await (await fetch(bust("py/" + name))).text());
   }
   postMessage({ type: "status", msg: "fetching item data (~2 MB) ..." });
   for (const rel of BUNDLES) {
-    pyodide.FS.writeFile("/work/" + rel, new Uint8Array(await (await fetch(rel)).arrayBuffer()));
+    pyodide.FS.writeFile("/work/" + rel, new Uint8Array(await (await fetch(bust(rel))).arrayBuffer()));
   }
   pyodide.runPython(`import sys, os; sys.path.insert(0, "/work"); os.chdir("/work"); import runner`);
   runner = pyodide.globals.get("runner");

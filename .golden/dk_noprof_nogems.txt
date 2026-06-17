@@ -1,0 +1,567 @@
+==============================================================================
+ Blood DK Tank BiS - PHASE: PRENAXX  (source-gated)
+==============================================================================
+ Professions + food: professions=none
+ Enchants (optimized per slot):
+   head     Arcanum of the Stalwart Protector
+   shoulder Inscription of the Pinnacle (PvP)
+   back     Enchant Cloak - Mighty Armor
+   chest    Enchant Chest - Super Health
+   wrist    Enchant Bracers - Major Stamina
+   hands    Enchant Gloves - Expertise
+   legs     Jormungar Leg Reinforcements
+   feet     Enchant Boots - Greater Fortitude
+ Tauren profile: BaseHP 8121, base stam 161/str 180/agi 108, hp x1.05
+   Race benefits (Tauren): +5% health
+   stam x1.051, str x1.081, body-armor x1.80, Frost Presence (+8% stam, -8% dmg taken)
+   +5% dodge, +25 def skill, +6 expertise, str->parry 0.25
+Slot     Item                              iLvl  Stam Armor Def Dge Pry Hit Exp Res Str
+------------------------------------------------------------------------------
+head     Titan-Forged Plate Helm of Triump  200   133  1821   0   0   0  44   0  59  74
+neck     Chained Military Gorget            200    75     0  33  32   0  21   0   0  41
+shoulder Pauldrons of the Lightning Revena  187    76  1570   0   0   0  42   0   0  44
+back     Deadly Gladiator's Cloak of Victo  213    84   154   0   0   0  38   0  37   0
+chest    Sun-Emblazoned Chestplate          200   117  2166  60   0   0  51   0   0  53
+wrist    Deadly Gladiator's Bracers of Tri  213    84  1005   0   0   0   0   0  37  56
+hands    Horn-Tipped Gauntlets              200    97  1401  48   0   0   0  67   0  38
+waist    Ancient Aligned Girdle             200    99  1261  48  66   0   0   0   0  38
+legs     Staggering Legplates               200   109  1961   0   0   0  80   0   0  83
+feet     Tempered Titansteel Treads         200   120  1541  35   0   0   0   0   0  45
+finger   Keystone Great-Ring                200    75   490   0  49   0   0   0   0  32
+finger   Hemorrhaging Circle                200    51     0   0   0   0   0  33   0   0
+trinket  Seal of the Pantheon               187     0   595  65   0   0   0   0   0   0
+trinket  Essence of Gossamer                200   111     0   0   0   0   0   0   0   0
+mainhand Deadly Gladiator's Decapitator     213   151     0   0   0   0   0   0  66   0
+relic    Sigil of the Unfaltering Knight    200     0     0  18   0   0   0   0   0   0
+------------------------------------------------------------------------------
+
+CONSTRAINTS
+  Hit           8.42%   (min 8.00%)        [OK ]
+  Expertise    20.03    (goal 26, soft)      [soft]
+  Crit immune   5.93%   (need 5.6%: def 3.66 + resil 2.27)  [OK ]
+              defense skill = 492  (540 = uncrittable by defense alone)
+
+AVOIDANCE (true diminishing returns; already balanced by the optimizer)
+  Dodge  19.09%   Parry  12.86%   Miss   8.37%   ->  Total  40.32%
+  char sheet (PRE-DR): Dodge  19.52%   Parry  13.68%   Miss   8.66%
+  (DK parry DR cap 47.0 < dodge cap 88.1, so optimal dodge > parry by design)
+
+SURVIVAL
+  Health            29,202
+  Armor             24,647   (59.70% physical mitigation vs lvl 83)
+  Effective HP      78,770   (HP x armor)
+  EH / (1-avoid)    93,916   (combined survival score)
+
+SET BONUSES: none active (individual items outscored completing a set;
+  tier proc bonuses are not scored - use --require-set SID:N to force one)
+
+PROCS / USE EFFECTS (stat procs averaged into stats above; others informational)
+  finger   Hemorrhaging Circle             Attack Power 100
+  trinket  Seal of the Pantheon            Seal of the Pantheon ~16%
+  trinket  Essence of Gossamer             Essence of Gossamer
+  relic    Sigil of the Unfaltering Knigh  Icy Touch Defense Increase ~35%
+
+ALTERNATES (per-slot ranking with other slots fixed; % of BiS combined survival)
+  - if a not-quite-BiS item drops, anything in this list is a meaningful pickup.
+  head        BiS   Titan-Forged Plate Helm of Triumph      iL200
+  head        - 1.5%  Helm of the Ley-Guardian                iL187
+  head        - 1.7%  Ground Tremor Helm                      iL200
+  neck        BiS   Chained Military Gorget                 iL200
+  neck        - 0.6%  Deadly Gladiator's Pendant of Victory   iL213
+  neck        -32.0%  Titanium Earthguard Chain               iL200
+  shoulder    BiS   Pauldrons of the Lightning Revenant     iL187
+  shoulder    -34.6%  Swiftsteel Shoulders                    iL141
+  shoulder    -35.0%  Wapach's Spaulders of Solidarity        iL200
+  back        BiS   Deadly Gladiator's Cloak of Victory     iL213
+  back        - 0.1%  Cloak of the Enemy                      iL200
+  back        -36.5%  Screeching Cape                         iL175
+  chest       BiS   Sun-Emblazoned Chestplate               iL200
+  chest       -37.3%  Brutal Gladiator's Dreadplate Chestpie  iL159
+  chest       -39.2%  Deadly Gladiator's Dreadplate Chestpie  iL213
+  wrist       BiS   Deadly Gladiator's Bracers of Triumph   iL213
+  wrist       - 0.1%  Bracers of the Herald                   iL200
+  wrist       - 2.1%  Savage Saronite Bracers                 iL187
+  hands       BiS   Horn-Tipped Gauntlets                   iL200
+  hands       - 3.2%  Deadly Gladiator's Dreadplate Gauntlet  iL213
+  hands       - 3.5%  Heroes' Scourgeborne Handguards         iL200
+  waist       BiS   Ancient Aligned Girdle                  iL200
+  waist       - 0.1%  Deadly Gladiator's Girdle of Triumph    iL213
+  waist       - 0.4%  Waistguard of Living Iron               iL200
+  legs        BiS   Staggering Legplates                    iL200
+  legs        - 1.9%  Legplates of the Oculus Guardian        iL200
+  legs        -37.1%  Ley-Guardian's Legguards                iL200
+  feet        BiS   Tempered Titansteel Treads              iL200
+  feet        - 0.3%  Deadly Gladiator's Greaves of Triumph   iL213
+  feet        - 0.3%  Icebane Treads                          iL213
+  finger[0]   BiS   Keystone Great-Ring                     iL200
+  finger[0]   - 0.6%  Nerubian Shield Ring                    iL200
+  finger[0]   - 0.6%  Band of Torture                         iL200
+  finger[1]   BiS   Hemorrhaging Circle                     iL200
+  finger[1]   - 0.0%  Nerubian Shield Ring                    iL200
+  finger[1]   - 0.0%  Band of Torture                         iL200
+  trinket[0]  BiS   Seal of the Pantheon                    iL187
+  trinket[0]  - 1.0%  Timelapse Shard                         iL105
+  trinket[0]  - 2.0%  Runed Fungalcap                         iL91
+  trinket[1]  BiS   Essence of Gossamer                     iL200
+  trinket[1]  - 3.3%  Offering of Sacrifice                   iL200
+  trinket[1]  - 3.3%  Valor Medal of the First War            iL200
+  mainhand    BiS   Deadly Gladiator's Decapitator          iL213
+  mainhand    - 0.0%  Deadly Gladiator's Bonegrinder          iL213
+  mainhand    - 0.0%  Deadly Gladiator's Pike                 iL213
+  relic       BiS   Sigil of the Unfaltering Knight         iL200
+
+==============================================================================
+ Blood DK Tank BiS - PHASE: PREULD  (source-gated)
+==============================================================================
+ Professions + food: professions=none
+ Enchants (optimized per slot):
+   head     Arcanum of the Stalwart Protector
+   shoulder Inscription of the Pinnacle (PvP)
+   back     Enchant Cloak - Mighty Armor
+   chest    Enchant Chest - Super Health
+   wrist    Enchant Bracers - Major Stamina
+   hands    Enchant Gloves - Major Agility
+   legs     Jormungar Leg Reinforcements
+   feet     Enchant Boots - Greater Fortitude
+ Tauren profile: BaseHP 8121, base stam 161/str 180/agi 108, hp x1.05
+   Race benefits (Tauren): +5% health
+   stam x1.051, str x1.081, body-armor x1.80, Frost Presence (+8% stam, -8% dmg taken)
+   +5% dodge, +25 def skill, +6 expertise, str->parry 0.25
+Slot     Item                              iLvl  Stam Armor Def Dge Pry Hit Exp Res Str
+------------------------------------------------------------------------------
+head     Obsidian Greathelm                 226   145  1908   0   0   0   0  59   0  98
+neck     Boundless Ambition                 226    94   336  46   0   0   0  31   0  49
+shoulder Shoulderguards of the Undaunted    213    85  1723   0   0   0  75   0   0  75
+back     Platinum Mesh Cloak                213    84   154  38  37   0  32   0   0  41
+chest    Breastplate of Tormented Rage      213   150  2298  58  72   0  36   0   0  84
+wrist    Bracers of Dalaran's Parapets      213    84  1005  37   0  38  28   0   0  43
+hands    Callous-Hearted Gauntlets          213   112  1436  36  28  50   0   0   0  74
+waist    Ablative Chitin Girdle             213   100  1293  43   0  47  37   0   0  74
+legs     Legplates of Sovereignty           226   171  2054  86   0  57   0  66   0  82
+feet     Sabatons of Endurance              213   111  1580  55  43   0   0  38   0  57
+finger   Gatekeeper                         213    84   448   0  41   0  28   0   0  43
+finger   Signet of the Impregnable Fortres  213    84     0  56   0   0  27  21   0  38
+trinket  Essence of Gossamer                200   111     0   0   0   0   0   0   0   0
+trinket  Defender's Code                    213     0   850   0  75   0   0   0   0   0
+mainhand Deadly Gladiator's Decapitator     213   151     0   0   0   0   0   0  66   0
+relic    Sigil of the Unfaltering Knight    200     0     0  18   0   0   0   0   0   0
+------------------------------------------------------------------------------
+
+CONSTRAINTS
+  Hit           8.02%   (min 8.00%)        [OK ]
+  Expertise    32.23    (goal 26, soft)      [OK  ]
+  Crit immune   5.87%   (need 5.6%: def 5.01 + resil 0.86)  [OK ]
+              defense skill = 525  (540 = uncrittable by defense alone)
+
+AVOIDANCE (true diminishing returns; already balanced by the optimizer)
+  Dodge  22.64%   Parry  17.64%   Miss   9.33%   ->  Total  49.60%
+  char sheet (PRE-DR): Dodge  23.84%   Parry  20.79%   Miss  10.01%
+  (DK parry DR cap 47.0 < dodge cap 88.1, so optimal dodge > parry by design)
+
+SURVIVAL
+  Health            31,394
+  Armor             26,143   (61.11% physical mitigation vs lvl 83)
+  Effective HP      87,752   (HP x armor)
+  EH / (1-avoid)   109,473   (combined survival score)
+
+SET BONUSES: none active (individual items outscored completing a set;
+  tier proc bonuses are not scored - use --require-set SID:N to force one)
+
+PROCS / USE EFFECTS (stat procs averaged into stats above; others informational)
+  trinket  Essence of Gossamer             Essence of Gossamer
+  trinket  Defender's Code                 Defender's Code ~16%
+  relic    Sigil of the Unfaltering Knigh  Icy Touch Defense Increase ~35%
+
+ALTERNATES (per-slot ranking with other slots fixed; % of BiS combined survival)
+  - if a not-quite-BiS item drops, anything in this list is a meaningful pickup.
+  head        BiS   Obsidian Greathelm                      iL226
+  head        - 0.1%  Platehelm of the Great Wyrm             iL213
+  head        - 0.3%  Fire-Scorched Greathelm                 iL213
+  neck        BiS   Boundless Ambition                      iL226
+  neck        - 0.8%  Nexus War Champion Beads                iL226
+  neck        - 0.9%  Amulet of Autopsy                       iL200
+  shoulder    BiS   Shoulderguards of the Undaunted         iL213
+  shoulder    -42.4%  Abomination Shoulderblades              iL200
+  shoulder    -49.4%  Burdened Shoulderplates                 iL213
+  back        BiS   Platinum Mesh Cloak                     iL213
+  back        - 1.1%  Deadly Gladiator's Cloak of Victory     iL213
+  back        -31.5%  Cloak of Armed Strife                   iL200
+  chest       BiS   Breastplate of Tormented Rage           iL213
+  chest       - 2.6%  Sun-Emblazoned Chestplate               iL200
+  chest       -38.4%  Brutal Gladiator's Dreadplate Chestpie  iL159
+  wrist       BiS   Bracers of Dalaran's Parapets           iL213
+  wrist       -37.5%  Bindings of the Hapless Prey            iL213
+  wrist       -37.6%  Bracers of the Unholy Knight            iL213
+  hands       BiS   Callous-Hearted Gauntlets               iL213
+  hands       - 0.5%  Gauntlets of the Disobedient            iL213
+  hands       - 0.5%  Valorous Scourgeborne Handguards        iL213
+  waist       BiS   Ablative Chitin Girdle                  iL213
+  waist       -39.7%  Fleshless Girdle                        iL213
+  waist       -40.1%  Ancient Aligned Girdle                  iL200
+  legs        BiS   Legplates of Sovereignty                iL226
+  legs        - 1.8%  Dragon Brood Legguards                  iL213
+  legs        - 3.3%  Deadly Gladiator's Dreadplate Legguard  iL213
+  feet        BiS   Sabatons of Endurance                   iL213
+  feet        - 0.0%  Kyzoc's Ground Stompers                 iL213
+  feet        - 0.8%  Tempered Titansteel Treads              iL200
+  finger[0]   BiS   Gatekeeper                              iL213
+  finger[0]   - 1.8%  Deadly Gladiator's Band of Victory      iL213
+  finger[0]   - 2.7%  Strong-Handed Ring                      iL213
+  finger[1]   BiS   Signet of the Impregnable Fortress      iL213
+  finger[1]   - 1.0%  Deadly Gladiator's Band of Victory      iL213
+  finger[1]   -30.7%  Deflection Band                         iL200
+  trinket[0]  BiS   Essence of Gossamer                     iL200
+  trinket[0]  - 2.4%  Seal of the Pantheon                    iL187
+  trinket[0]  - 3.0%  Offering of Sacrifice                   iL200
+  trinket[1]  BiS   Defender's Code                         iL213
+  trinket[1]  - 0.7%  Seal of the Pantheon                    iL187
+  trinket[1]  - 1.4%  Offering of Sacrifice                   iL200
+  mainhand    BiS   Deadly Gladiator's Decapitator          iL213
+  mainhand    - 0.0%  Deadly Gladiator's Bonegrinder          iL213
+  mainhand    - 0.0%  Deadly Gladiator's Pike                 iL213
+  relic       BiS   Sigil of the Unfaltering Knight         iL200
+
+==============================================================================
+ Blood DK Tank BiS - PHASE: ULD  (source-gated)
+==============================================================================
+ Professions + food: professions=none
+ Enchants (optimized per slot):
+   head     Arcanum of the Stalwart Protector
+   shoulder Inscription of the Pinnacle (PvP)
+   back     Enchant Cloak - Mighty Armor
+   chest    Enchant Chest - Super Health
+   wrist    Enchant Bracers - Major Stamina
+   hands    Enchant Gloves - Major Agility
+   legs     Jormungar Leg Reinforcements
+   feet     Enchant Boots - Greater Fortitude
+ Tauren profile: BaseHP 8121, base stam 161/str 180/agi 108, hp x1.05
+   Race benefits (Tauren): +5% health
+   stam x1.051, str x1.081, body-armor x1.80, Frost Presence (+8% stam, -8% dmg taken)
+   +5% dodge, +25 def skill, +6 expertise, str->parry 0.25
+Slot     Item                              iLvl  Stam Armor Def Dge Pry Hit Exp Res Str
+------------------------------------------------------------------------------
+head     Furious Gladiator's Dreadplate He  232   180  1925   0   0   0   0   0  64 105
+neck     Boundless Ambition                 226    94   336  46   0   0   0  31   0  49
+shoulder Shoulderplates of the Deconstruct  226   127  1761  47  44   0  43   0   0  84
+back     Titanskin Cloak                    239    96   162  71   0   0  24  31   0  48
+chest    Breastplate of the Timeless        226   147  2348  81   0  50   0  66   0  81
+wrist    Mimiron's Inferno Couplings        226    94  1027  39  44   0  36   0   0  46
+hands    Handguards of Revitalization       239   127  1512  44  44  46   0   0   0  84
+waist    Shieldwarder Girdle                226   127  1321  49  60   0  56   0   0  57
+legs     Saronite Plated Legguards          226   147  2880  52  51   0   0   0   0 113
+feet     Charred Saronite Greaves           226   127  1614  55  57   0  49   0   0  62
+finger   Fate's Clutch                      239    96     0  48  39   0   0  41   0  51
+finger   The Leviathan's Coil               226    94   448  32  34   0   0   0   0  63
+trinket  Heart of Iron                      226   162     0   0  72   0   0   0   0   0
+trinket  Royal Seal of King Llane           219   155     0   0   0  63   0   0   0   0
+mainhand Earthshaper                        232   137     0   0   0   0  70   0   0 137
+relic    Sigil of Deflection                226     0     0   0  47   0   0   0   0   0
+------------------------------------------------------------------------------
+
+CONSTRAINTS
+  Hit           8.48%   (min 8.00%)        [OK ]
+  Expertise    26.62    (goal 26, soft)      [OK  ]
+  Crit immune   6.59%   (need 5.6%: def 5.75 + resil 0.84)  [OK ]
+              defense skill = 544  (540 = uncrittable by defense alone)
+
+AVOIDANCE (true diminishing returns; already balanced by the optimizer)
+  Dodge  26.43%   Parry  18.41%   Miss   9.79%   ->  Total  54.63%
+  char sheet (PRE-DR): Dodge  28.90%   Parry  22.13%   Miss  10.75%
+  (DK parry DR cap 47.0 < dodge cap 88.1, so optimal dodge > parry by design)
+
+SURVIVAL
+  Health            35,492
+  Armor             26,599   (61.52% physical mitigation vs lvl 83)
+  Effective HP     100,266   (HP x armor)
+  EH / (1-avoid)   128,303   (combined survival score)
+
+SET BONUSES: none active (individual items outscored completing a set;
+  tier proc bonuses are not scored - use --require-set SID:N to force one)
+
+PROCS / USE EFFECTS (stat procs averaged into stats above; others informational)
+  trinket  Heart of Iron                   Heart of Iron ~16%
+  trinket  Royal Seal of King Llane        Royal Seal of King Llane ~16%
+  relic    Sigil of Deflection             Item - Death Knight T8 Tank Relic ~35%
+
+ALTERNATES (per-slot ranking with other slots fixed; % of BiS combined survival)
+  - if a not-quite-BiS item drops, anything in this list is a meaningful pickup.
+  head        BiS   Furious Gladiator's Dreadplate Helm     iL232
+  head        - 0.0%  Helm of the Faceless                    iL226
+  head        - 0.0%  Conqueror's Darkruned Faceguard         iL226
+  neck        BiS   Boundless Ambition                      iL226
+  neck        - 0.2%  Fervor of the Protectorate              iL219
+  neck        - 0.5%  Titanstone Pendant                      iL226
+  shoulder    BiS   Shoulderplates of the Deconstructor     iL226
+  shoulder    - 1.5%  Conqueror's Darkruned Shoulderplates    iL226
+  shoulder    - 2.1%  Shoulderguards of the Undaunted         iL213
+  back        BiS   Titanskin Cloak                         iL239
+  back        - 1.4%  Cloak of the Makers                     iL226
+  back        - 1.4%  Drape of the Skyborn                    iL239
+  chest       BiS   Breastplate of the Timeless             iL226
+  chest       - 1.3%  Steelbreaker's Embrace                  iL226
+  chest       - 1.8%  Undiminished Battleplate                iL213
+  wrist       BiS   Mimiron's Inferno Couplings             iL226
+  wrist       - 0.3%  Flamewatch Armguards                    iL219
+  wrist       - 0.4%  Titan-Forged Bracers of Triumph         iL226
+  hands       BiS   Handguards of Revitalization            iL239
+  hands       - 0.1%  Gauntlets of the Royal Watch            iL226
+  hands       - 0.3%  Conqueror's Darkruned Handguards        iL226
+  waist       BiS   Shieldwarder Girdle                     iL226
+  waist       - 0.5%  Stormtempered Girdle                    iL219
+  waist       - 0.7%  Belt of the Singing Blade               iL226
+  legs        BiS   Saronite Plated Legguards               iL226
+  legs        - 0.7%  Legplates of Sovereignty                iL226
+  legs        - 0.7%  Legplates of the Endless Void           iL239
+  feet        BiS   Charred Saronite Greaves                iL226
+  feet        - 1.4%  Bladed Steelboots                       iL213
+  feet        - 1.5%  Boots of the Underdweller               iL226
+  finger[0]   BiS   Fate's Clutch                           iL239
+  finger[0]   - 0.2%  Platinum Band of the Aesir              iL226
+  finger[0]   - 0.9%  Bladebearer's Signet                    iL226
+  finger[1]   BiS   The Leviathan's Coil                    iL226
+  finger[1]   - 0.2%  Signet of Winter                        iL219
+  finger[1]   - 0.5%  Gatekeeper                              iL213
+  trinket[0]  BiS   Heart of Iron                           iL226
+  trinket[0]  - 2.3%  Essence of Gossamer                     iL200
+  trinket[0]  - 3.3%  Furnace Stone                           iL219
+  trinket[1]  BiS   Royal Seal of King Llane                iL219
+  trinket[1]  - 1.9%  Essence of Gossamer                     iL200
+  trinket[1]  - 2.9%  Furnace Stone                           iL219
+  mainhand    BiS   Earthshaper                             iL232
+  mainhand    - 0.1%  Dark Edge of Depravity                  iL239
+  mainhand    - 0.2%  Hammer of Crushing Whispers             iL232
+  relic       BiS   Sigil of Deflection                     iL226
+  relic       - 0.2%  Sigil of the Unfaltering Knight         iL200
+
+==============================================================================
+ Blood DK Tank BiS - PHASE: TRIAL  (source-gated)
+==============================================================================
+ Professions + food: professions=none
+ Enchants (optimized per slot):
+   head     Arcanum of the Stalwart Protector
+   shoulder Inscription of the Pinnacle (PvP)
+   back     Enchant Cloak - Mighty Armor
+   chest    Enchant Chest - Super Health
+   wrist    Enchant Bracers - Major Stamina
+   hands    Enchant Gloves - Major Agility
+   legs     Jormungar Leg Reinforcements
+   feet     Enchant Boots - Greater Fortitude
+ Tauren profile: BaseHP 8121, base stam 161/str 180/agi 108, hp x1.05
+   Race benefits (Tauren): +5% health
+   stam x1.051, str x1.081, body-armor x1.80, Frost Presence (+8% stam, -8% dmg taken)
+   +5% dodge, +25 def skill, +6 expertise, str->parry 0.25
+Slot     Item                              iLvl  Stam Armor Def Dge Pry Hit Exp Res Str
+------------------------------------------------------------------------------
+head     Thassarian's Faceguard of Triumph  258   194  2102  94 102   0  62   0   0 116
+neck     The Arbiter's Muse                 258   116   616  45  37   0   0   0   0  85
+shoulder Thassarian's Pauldrons of Triumph  258   158  1941  76   0  76  50   0   0  86
+back     Varian's Furor                     272   111   182   0   0   0  57   0   0 103
+chest    Chestplate of the Towering Monstr  258   182  2588 102  86   0   0  78   0 116
+wrist    Bracers of the Shieldmaiden        258   116  1132  57   0  49   0  43   0  65
+hands    Thassarian's Handguards of Triump  258   158  1617  60  60  52   0   0   0 114
+waist    Girdle of Bloodied Scars           258   146  1455  60  44  60   0   0   0 114
+legs     Legguards of Feverish Dedication   258   194  2264  94   0  86   0  78   0 116
+feet     Dawnbreaker Greaves                258   146  1779  60  52  52   0   0   0 114
+finger   Clutch of Fortification            245   114   560  40  40   0   0   0   0  76
+finger   Loop of the Twin Val'kyr           245   114   532  35  39   0   0   0   0  64
+trinket  The Black Heart                    200   126  2469   0   0   0   0   0   0   0
+trinket  Satrina's Impeding Scarab          258   216     0   0   0   0   0   0   0   0
+mainhand Decimation                         258   170     0   0   0   0  94   0   0   0
+relic    Sigil of Virulence                 245     0     0   0   0   0   0   0   0  70
+------------------------------------------------------------------------------
+
+CONSTRAINTS
+  Hit           8.02%   (min 8.00%)        [OK ]
+  Expertise    30.28    (goal 26, soft)      [OK  ]
+  Crit immune   7.20%   (need 5.6%: def 7.04 + resil 0.16)  [OK ]
+              defense skill = 576  (540 = uncrittable by defense alone)
+
+AVOIDANCE (true diminishing returns; already balanced by the optimizer)
+  Dodge  27.95%   Parry  22.24%   Miss  10.53%   ->  Total  60.73%
+  char sheet (PRE-DR): Dodge  31.10%   Parry  29.73%   Miss  12.04%
+  (DK parry DR cap 47.0 < dodge cap 88.1, so optimal dodge > parry by design)
+
+SURVIVAL
+  Health            39,674
+  Armor             31,792   (65.65% physical mitigation vs lvl 83)
+  Effective HP     125,541   (HP x armor)
+  EH / (1-avoid)   165,821   (combined survival score)
+
+SET BONUSES (stat bonuses applied above; [ability]=proc, not scored)
+  [ON ] set 873 2pc: (ability)                   [Item - Death Knight T9 Tank 2P Bonus]
+  [+1pc] set 873 4pc: (ability)                   [Item - Death Knight T9 Tank 4P Bonus]
+
+PROCS / USE EFFECTS (stat procs averaged into stats above; others informational)
+  trinket  The Black Heart                 Coliseum 5 Tank Trinket ~35%
+  trinket  Satrina's Impeding Scarab       Fortitude ~8%
+  relic    Sigil of Virulence              Item - Death Knight T9 Melee Relic (Rune Strike) ~35%
+
+ALTERNATES (per-slot ranking with other slots fixed; % of BiS combined survival)
+  - if a not-quite-BiS item drops, anything in this list is a meaningful pickup.
+  head        BiS   Thassarian's Faceguard of Triumph       iL258
+  head        - 0.0%  Koltira's Faceguard of Triumph          iL258
+  head        - 1.5%  Frostforged Greathelm                   iL245
+  neck        BiS   The Arbiter's Muse                      iL258
+  neck        - 0.0%  Legionnaire's Gorget                    iL258
+  neck        - 0.3%  The Arbiter's Muse                      iL245
+  shoulder    BiS   Thassarian's Pauldrons of Triumph       iL258
+  shoulder    - 0.0%  Koltira's Pauldrons of Triumph          iL258
+  shoulder    - 0.8%  Titan-Forged Shoulderplates of Triumph  iL251
+  back        BiS   Varian's Furor                          iL272
+  back        - 0.0%  Garrosh's Rage                          iL272
+  back        -32.4%  Relentless Gladiator's Cloak of Victor  iL245
+  chest       BiS   Chestplate of the Towering Monstrosity  iL258
+  chest       - 0.0%  Hauberk of the Towering Monstrosity     iL258
+  chest       - 1.9%  Thassarian's Chestguard of Triumph      iL258
+  wrist       BiS   Bracers of the Shieldmaiden             iL258
+  wrist       - 0.0%  Armguards of the Shieldmaiden           iL258
+  wrist       - 0.4%  Bracers of the Shieldmaiden             iL245
+  hands       BiS   Thassarian's Handguards of Triumph      iL258
+  hands       - 0.0%  Koltira's Handguards of Triumph         iL258
+  hands       - 1.4%  Thassarian's Gauntlets of Triumph       iL258
+  waist       BiS   Girdle of Bloodied Scars                iL258
+  waist       - 0.0%  Belt of Bloodied Scars                  iL258
+  waist       - 0.7%  Girdle of Bloodied Scars                iL245
+  legs        BiS   Legguards of Feverish Dedication        iL258
+  legs        - 0.0%  Legplates of Feverish Dedication        iL258
+  legs        - 1.9%  Thassarian's Legguards of Triumph       iL258
+  feet        BiS   Dawnbreaker Greaves                     iL258
+  feet        - 0.0%  Dawnbreaker Sabatons                    iL258
+  feet        - 0.5%  Sabatons of the Lingering Vortex        iL245
+  finger[0]   BiS   Clutch of Fortification                 iL245
+  finger[0]   - 0.2%  Band of the Twin Val'kyr                iL245
+  finger[0]   - 0.5%  Signified Ring of Binding               iL245
+  finger[1]   BiS   Loop of the Twin Val'kyr                iL245
+  finger[1]   - 0.0%  Band of the Twin Val'kyr                iL245
+  finger[1]   - 0.2%  Signified Ring of Binding               iL245
+  trinket[0]  BiS   The Black Heart                         iL200
+  trinket[0]  - 2.5%  Juggernaut's Vitality                   iL258
+  trinket[0]  - 3.2%  Satrina's Impeding Scarab               iL245
+  trinket[1]  BiS   Satrina's Impeding Scarab               iL258
+  trinket[1]  - 0.0%  Juggernaut's Vitality                   iL258
+  trinket[1]  - 0.7%  Satrina's Impeding Scarab               iL245
+  mainhand    BiS   Decimation                              iL258
+  mainhand    - 0.0%  Fleshrender                             iL258
+  mainhand    - 5.0%  Stormedge                               iL219
+  relic       BiS   Sigil of Virulence                      iL245
+  relic       - 0.2%  Sigil of Insolence                      iL245
+  relic       - 0.6%  Sigil of the Unfaltering Knight         iL200
+  NOTE: Trial-of-Crusader loot is script/chest-driven and not in the static DB,
+        so trial gear ~= Ulduar gear here; the trial gain modeled is epic gems.
+
+==============================================================================
+ Blood DK Tank BiS - PHASE: ICC  (source-gated)
+==============================================================================
+ Professions + food: professions=none
+ Enchants (optimized per slot):
+   head     Arcanum of the Stalwart Protector
+   shoulder Inscription of the Pinnacle (PvP)
+   back     Enchant Cloak - Mighty Armor
+   chest    Enchant Chest - Super Health
+   wrist    Enchant Bracers - Major Stamina
+   hands    Enchant Gloves - Precision
+   legs     Jormungar Leg Reinforcements
+   feet     Enchant Boots - Greater Fortitude
+ Tauren profile: BaseHP 8121, base stam 161/str 180/agi 108, hp x1.05
+   Race benefits (Tauren): +5% health
+   stam x1.051, str x1.081, body-armor x1.80, Frost Presence (+8% stam, -8% dmg taken)
+   +5% dodge, +25 def skill, +6 expertise, str->parry 0.25
+Slot     Item                              iLvl  Stam Armor Def Dge Pry Hit Exp Res Str
+------------------------------------------------------------------------------
+head     Broken Ram Skull Helm              277   239  2239 122 106   0  85   0   0 139
+neck     Bile-Encrusted Medallion           277   141   756  54  46   0   0   0   0 102
+shoulder Sanctified Scourgelord Pauldrons   277   192  2067  71  63  71   0   0   0 136
+back     Sentinel's Winter Cloak            264   124   737  48  48   0   0   0   0  90
+chest    Sanctified Scourgelord Chestguard  277   251  4100   0  80  96   0   0   0 183
+wrist    Gargoyle Spit Bracers              264   124  1869  48  42   0   0   0   0  82
+hands    Sanctified Scourgelord Handguards  277   192  2871  90   0   0  69   0   0 103
+waist    Belt of Broken Bones               277   180  1550  63  63  71   0   0   0 136
+legs     Sanctified Scourgelord Legguards   277   251  2412 122 106   0   0  93   0 139
+feet     Treads of Impending Resurrection   284   206  1939  68  68  68   0   0   0 145
+finger   Ashen Band of Endless Courage      277   130   840  59  59   0  55   0   0  68
+finger   Ashen Band of Unmatched Courage    268   129   840  57  57   0  50   0   0  62
+trinket  Sindragosa's Flawless Fang         277   258     0   0   0   0   0   0   0   0
+trinket  The Black Heart                    200   126  2469   0   0   0   0   0   0   0
+mainhand Glorenzelg, High-Blade of the Sil  284   222     0   0   0   0   0 114   0 198
+relic    Sigil of Virulence                 245     0     0   0   0   0   0   0   0  70
+------------------------------------------------------------------------------
+
+CONSTRAINTS
+  Hit           8.51%   (min 8.00%)        [OK ]
+  Expertise    31.25    (goal 26, soft)      [OK  ]
+  Crit immune   7.84%   (need 5.6%: def 7.68 + resil 0.16)  [OK ]
+              defense skill = 592  (540 = uncrittable by defense alone)
+
+AVOIDANCE (true diminishing returns; already balanced by the optimizer)
+  Dodge  31.16%   Parry  22.94%   Miss  10.87%   ->  Total  64.97%
+  char sheet (PRE-DR): Dodge  36.02%   Parry  31.32%   Miss  12.68%
+  (DK parry DR cap 47.0 < dodge cap 88.1, so optimal dodge > parry by design)
+
+SURVIVAL
+  Health            45,679
+  Armor             37,658   (69.36% physical mitigation vs lvl 83)
+  Effective HP     162,050   (HP x armor)
+  EH / (1-avoid)   218,946   (combined survival score)
+
+SET BONUSES (stat bonuses applied above; [ability]=proc, not scored)
+  [ON ] set 898 2pc: (ability)                   [Item - Death Knight T10 Tank 2P Bonus]
+  [ON ] set 898 4pc: (ability)                   [Item - Death Knight T10 Tank 4P Bonus]
+
+PROCS / USE EFFECTS (stat procs averaged into stats above; others informational)
+  finger   Ashen Band of Endless Courage   Icecrown - Reputation Ring - Tank Path, Item - Icecrown Reputation Ring Tank Trigger ~35%
+  finger   Ashen Band of Unmatched Courag  Icecrown - Reputation Ring - Tank Path, Item - Icecrown Reputation Ring Tank Trigger ~35%
+  trinket  Sindragosa's Flawless Fang      Aegis of Dalaran
+  trinket  The Black Heart                 Coliseum 5 Tank Trinket ~35%
+  relic    Sigil of Virulence              Item - Death Knight T9 Melee Relic (Rune Strike) ~35%
+
+ALTERNATES (per-slot ranking with other slots fixed; % of BiS combined survival)
+  - if a not-quite-BiS item drops, anything in this list is a meaningful pickup.
+  head        BiS   Broken Ram Skull Helm                   iL277
+  head        - 1.8%  Landsoul's Horned Greathelm             iL277
+  head        - 5.0%  Frostforged Helm                        iL245
+  neck        BiS   Bile-Encrusted Medallion                iL277
+  neck        - 1.0%  Noose of Malachite                      iL277
+  neck        - 1.8%  Marrowgar's Scratching Choker           iL264
+  shoulder    BiS   Sanctified Scourgelord Pauldrons        iL277
+  shoulder    - 1.6%  Spaulders of the Blood Princes          iL264
+  shoulder    - 1.7%  Wrathful Gladiator's Dreadplate Should  iL270
+  back        BiS   Sentinel's Winter Cloak                 iL264
+  back        - 0.1%  Royal Crimson Cloak                     iL277
+  back        - 0.5%  Magni's Resolution                      iL272
+  chest       BiS   Sanctified Scourgelord Chestguard       iL277
+  chest       - 2.1%  Blightborne Warplate                    iL277
+  chest       - 2.1%  Cataclysmic Chestguard                  iL264
+  wrist       BiS   Gargoyle Spit Bracers                   iL264
+  wrist       - 0.2%  Bracers of Dark Reckoning               iL277
+  wrist       - 1.3%  Polar Bear Claw Bracers                 iL277
+  hands       BiS   Sanctified Scourgelord Handguards       iL277
+  hands       - 3.2%  Sanctified Scourgelord Gauntlets        iL277
+  hands       - 3.6%  Festering Fingerguards                  iL264
+  waist       BiS   Belt of Broken Bones                    iL277
+  waist       - 0.3%  Verdigris Chain Belt                    iL264
+  waist       - 1.2%  Ironrope Belt of Ymirjar                iL264
+  legs        BiS   Sanctified Scourgelord Legguards        iL277
+  legs        - 2.0%  Deathforged Legplates                   iL264
+  legs        - 2.1%  Sanctified Scourgelord Legplates        iL277
+  feet        BiS   Treads of Impending Resurrection        iL284
+  feet        - 0.9%  Grinning Skull Greatboots               iL277
+  feet        - 1.6%  Apocalypse's Advance                    iL284
+  finger[0]   BiS   Ashen Band of Endless Courage           iL277
+  finger[0]   - 1.7%  Ashen Band of Greater Courage           iL259
+  finger[0]   - 1.8%  Abomination's Bloody Ring               iL264
+  finger[1]   BiS   Ashen Band of Unmatched Courage         iL268
+  finger[1]   - 1.5%  Ashen Band of Greater Courage           iL259
+  finger[1]   - 1.7%  Harbinger's Bone Band                   iL264
+  trinket[0]  BiS   Sindragosa's Flawless Fang              iL277
+  trinket[0]  - 0.3%  Petrified Twilight Scale                iL284
+  trinket[0]  - 0.8%  Corroded Skeleton Key                   iL264
+  trinket[1]  BiS   The Black Heart                         iL200
+  trinket[1]  - 1.1%  Petrified Twilight Scale                iL284
+  trinket[1]  - 1.8%  Petrified Twilight Scale                iL271
+  mainhand    BiS   Glorenzelg, High-Blade of the Silver H  iL284
+  mainhand    - 3.7%  Ramaladni's Blade of Culling            iL264
+  mainhand    - 4.4%  Cryptmaker                              iL277
+  relic       BiS   Sigil of Virulence                      iL245
+  relic       - 0.2%  Sigil of Insolence                      iL245
+  relic       - 0.6%  Sigil of the Unfaltering Knight         iL200
+

@@ -922,7 +922,7 @@ def filter_pools(pools, professions, exempt=frozenset()):
     return out
 
 
-def optimize(pools, prof, cfg, setdata, seed, static=None, locks=None):
+def optimize(pools, prof, cfg, setdata, seed, static=None, locks=None, start=None):
     import random
     rng = random.Random(seed) if seed else None
     locks = locks or {}      # slot -> [locked entry, ...]; a locked slot/index is pinned to that item
@@ -940,21 +940,26 @@ def optimize(pools, prof, cfg, setdata, seed, static=None, locks=None):
             return pool                          # the other ring/trinket is free
         return [it for it in pool if it.entry == locked[0]]
 
-    loadout = {}
-    for s in SLOT_ORDER:
-        if s in DOUBLE_SLOTS:
-            ca, cb = cands(s, 0), cands(s, 1)
-            if not ca and not cb:
-                continue
-            first = max(ca, key=_proxy) if ca else max(cb, key=_proxy)
-            second = next((p for p in sorted(cb, key=_proxy, reverse=True) if p.entry != first.entry),
-                          first if not ca else (max(cb, key=_proxy) if cb else first))
-            loadout[(s, 0)], loadout[(s, 1)] = first, second
-        else:
-            pool = cands(s, 0)
-            if not pool:
-                continue
-            loadout[(s, 0)] = rng.choice(pool) if rng else max(pool, key=_proxy)
+    if start is not None:
+        # basin-hopping: re-climb from a supplied (perturbed) loadout instead of a fresh
+        # random/proxy construction. The hill-climb below is identical either way.
+        loadout = dict(start)
+    else:
+        loadout = {}
+        for s in SLOT_ORDER:
+            if s in DOUBLE_SLOTS:
+                ca, cb = cands(s, 0), cands(s, 1)
+                if not ca and not cb:
+                    continue
+                first = max(ca, key=_proxy) if ca else max(cb, key=_proxy)
+                second = next((p for p in sorted(cb, key=_proxy, reverse=True) if p.entry != first.entry),
+                              first if not ca else (max(cb, key=_proxy) if cb else first))
+                loadout[(s, 0)], loadout[(s, 1)] = first, second
+            else:
+                pool = cands(s, 0)
+                if not pool:
+                    continue
+                loadout[(s, 0)] = rng.choice(pool) if rng else max(pool, key=_proxy)
 
     # cur_tot tracks sum_totals(loadout); a swap only adjusts it by (new - old) item
     # stats (see _delta_totals), so score() skips re-summing 16 items per candidate.
@@ -1007,6 +1012,490 @@ def optimize(pools, prof, cfg, setdata, seed, static=None, locks=None):
     return loadout, cur
 
 
+def optimize_basin(pools, prof, cfg, setdata, static=None, locks=None,
+                   max_climbs=40, perturb_k=3, seed=0, target=None, temp_frac=0.0,
+                   init_seed=0, init_lo=None):
+    """Basin-hopping: one greedy climb, then repeatedly perturb the CURRENT accepted
+    loadout by PERTURB_K random slot reassignments and re-climb. Each climb starts NEAR
+    a good basin, so it crosses the multi-slot valleys that single-slot greedy can't --
+    far more sample-efficient than blind random restarts. With temp_frac>0 a Metropolis
+    rule accepts a worse re-climb with prob exp(rel/temp_frac) (rel = relative score
+    drop), letting the walk wander OUT of a basin instead of bouncing off the same wall
+    (temp_frac=0 = pure greedy, which gets stuck). Returns (best_lo, best_sc, history,
+    reached); reached = climb index at which `target` was first met (or None)."""
+    import math
+    import random
+    rng = random.Random(seed)
+    locks = locks or {}
+    singles = [s for s in SLOT_ORDER if s not in DOUBLE_SLOTS and pools.get(s) and s not in locks]
+    doubles = [s for s in DOUBLE_SLOTS if pools.get(s) and s not in locks]
+    groups = singles + doubles
+
+    # start the walk from a supplied loadout (intensification) or a fresh climb.
+    cur_lo, cur_sc = optimize(pools, prof, cfg, setdata, seed=init_seed, static=static,
+                              locks=locks, start=init_lo)
+    best_lo, best_sc = cur_lo, cur_sc
+    history = [best_sc]
+    reached = 0 if (target is not None and best_sc >= target - 1e-6) else None
+    climbs = 1
+    while climbs < max_climbs and groups:
+        start = dict(cur_lo)
+        for s in rng.sample(groups, min(perturb_k, len(groups))):
+            if s in DOUBLE_SLOTS:
+                pool = pools[s]
+                if len(pool) >= 2:
+                    a, b = rng.sample(pool, 2)
+                    tries = 0
+                    while a.entry == b.entry and len(pool) > 2 and tries < 8:
+                        a, b = rng.sample(pool, 2); tries += 1
+                    start[(s, 0)], start[(s, 1)] = a, b
+            else:
+                start[(s, 0)] = rng.choice(pools[s])
+        lo, sc = optimize(pools, prof, cfg, setdata, seed=0, static=static, locks=locks, start=start)
+        climbs += 1
+        # acceptance: always take an improvement; with temperature, sometimes take a
+        # worse re-climb (relative drop), so the walk can leave the current basin.
+        if sc >= cur_sc - 1e-9:
+            cur_lo, cur_sc = lo, sc
+        elif temp_frac > 0.0:
+            rel = (sc - cur_sc) / max(cur_sc, 1e-9)        # negative
+            if rng.random() < math.exp(rel / temp_frac):
+                cur_lo, cur_sc = lo, sc
+        if sc > best_sc + 1e-9:
+            best_sc, best_lo = sc, lo
+        history.append(best_sc)
+        if reached is None and target is not None and best_sc >= target - 1e-6:
+            reached = climbs - 1
+    return best_lo, best_sc, history, reached
+
+
+def optimize_hybrid(pools, prof, cfg, setdata, static=None, locks=None,
+                    n_starts=4, climbs_per=8, perturb_k=4, seed=0, temp_frac=0.0,
+                    intensify=0):
+    """Combine the only two things that work: random-restart DIVERSITY (each start lands
+    in a different basin) and basin-hopping VALLEY-CROSSING (each start is polished by a
+    short basin-hop that crosses the multi-slot EH<->avoidance valleys single-slot greedy
+    can't). Then INTENSIFY: basin-hop hard from the global best to exploit the winning
+    basin (raises the peak; the diverse starts raise the floor). Take the global best.
+    Returns (loadout, score, climbs_used) -- climbs_used is the apples-to-apples cost vs
+    blind best-of-N."""
+    import random
+    rng = random.Random(seed)
+    best_lo, best_sc, climbs = None, -1e18, 0
+    for i in range(n_starts):
+        # Start 0 is the deterministic PROXY-GREEDY construction (init_seed=0): this is
+        # exactly best-of-N's seed-0, so the hybrid is >= it by construction -- on the easy
+        # late phases that anchor IS the optimum, and basin-hopping only holds or improves
+        # it. Starts 1+ are random for basin diversity on the hard early phases.
+        isd = 0 if i == 0 else rng.randint(1, 2 ** 31 - 1)
+        psd = 1 if i == 0 else isd                  # perturbation rng (nonzero, deterministic)
+        lo, sc, hist, _ = optimize_basin(pools, prof, cfg, setdata, static=static, locks=locks,
+                                         max_climbs=climbs_per, perturb_k=perturb_k,
+                                         seed=psd, init_seed=isd, temp_frac=temp_frac)
+        climbs += len(hist)
+        if sc > best_sc:
+            best_sc, best_lo = sc, lo
+    if intensify > 0 and best_lo is not None:
+        # basin-hop from the global best: re-climb perturbations of the WINNING loadout,
+        # starting the walk at it (init via a no-op start) for `intensify` more climbs.
+        lo, sc, hist, _ = optimize_basin(pools, prof, cfg, setdata, static=static, locks=locks,
+                                         max_climbs=intensify + 1, perturb_k=perturb_k,
+                                         seed=rng.randint(1, 2 ** 31 - 1), temp_frac=temp_frac,
+                                         init_lo=best_lo)
+        climbs += len(hist) - 1                      # the init re-climb of best_lo is "free" (already known)
+        if sc > best_sc:
+            best_sc, best_lo = sc, lo
+    return best_lo, best_sc, climbs
+
+
+def _grad_upper(corner_totals, extra, prof, cfg, keys, h=0.5):
+    """Finite-difference marginal d(obj_no_penalty)/d(stat) at one box corner."""
+    base = _obj_no_penalty(corner_totals, extra, prof, cfg)
+    g = {}
+    for k in keys:
+        t2 = dict(corner_totals); t2[k] = t2.get(k, 0.0) + h
+        g[k] = max(0.0, (_obj_no_penalty(t2, extra, prof, cfg) - base) / h)
+    return g
+
+
+def optimize_bnb(pools, prof, cfg, setdata, seed=None, static=None, locks=None,
+                 time_budget=None, safety=1.15, incumbent=None, _stats=None):
+    """Exact branch-and-bound with a TIGHT, admissible linear-surrogate bound.
+
+    The bound: U(T) = obj(T_lo) + g.(T - T_lo), where T_lo is the componentwise-minimum
+    reachable totals for the free slots and g_k upper-bounds d(obj)/d(stat_k) over the
+    reachable box. Because obj is monotone, by the MVT obj(T) - obj(T_lo) = grad(xi).(T-T_lo)
+    <= g.(T-T_lo), so U >= obj on the box -- admissible. It is SEPARABLE: max over free
+    choices of g.(T) is a per-slot argmax, so the remaining-slot ceiling is exact-linear,
+    far tighter than the stat-wise-max super-item. g is computed by finite differences at
+    box corners x a safety factor (a larger g only loosens the bound, never breaks it).
+    Leaves are scored by the exact score(), so the RESULT is exact regardless of g's
+    tightness. Returns (loadout, score)."""
+    locks = locks or {}
+    static0 = dict(static[0]) if static else {}
+    static1 = dict(static[1]) if static else {}
+    keys = STAT_KEYS
+
+    def cands(s, idx):
+        pool = pools[s]; locked = locks.get(s, [])
+        if not locked:
+            return pool
+        if s in DOUBLE_SLOTS:
+            return [it for it in pool if it.entry == locked[idx]] if idx < len(locked) else pool
+        return [it for it in pool if it.entry == locked[0]]
+
+    # decision groups (single = pick 1; double = unordered pair), best-proxy first
+    groups = []
+    for s in SLOT_ORDER:
+        if s in DOUBLE_SLOTS:
+            if s not in locks:
+                pool = sorted(pools[s], key=_proxy, reverse=True)
+                choices = [(pool[i], pool[j]) for i in range(len(pool)) for j in range(i + 1, len(pool))
+                           if pool[i].entry != pool[j].entry]
+            else:
+                ca, cb = cands(s, 0), cands(s, 1)
+                choices = [(x, y) for x in ca for y in cb if x.entry != y.entry]
+            if not choices:
+                continue
+            choices.sort(key=lambda xy: _proxy(xy[0]) + _proxy(xy[1]), reverse=True)
+            groups.append(("double", s, choices))
+        else:
+            pool = sorted(cands(s, 0), key=_proxy, reverse=True)
+            if pool:
+                groups.append(("single", s, pool))
+
+    def stat_sum(items, fn):
+        return {k: fn(it.stats.get(k, 0.0) for it in items) for k in keys}
+
+    # per-group min/max stat vectors (double slot = 2 items, so x2 of the extremes)
+    gmin, gmax = [], []
+    for kind, s, ch in groups:
+        if kind == "double":
+            allit = {id(it): it for x, y in ch for it in (x, y)}.values()
+            mn = {k: 2.0 * min((it.stats.get(k, 0.0) for it in allit), default=0.0) for k in keys}
+            mx = {k: 2.0 * max((it.stats.get(k, 0.0) for it in allit), default=0.0) for k in keys}
+        else:
+            mn = {k: min((it.stats.get(k, 0.0) for it in ch), default=0.0) for k in keys}
+            mx = {k: max((it.stats.get(k, 0.0) for it in ch), default=0.0) for k in keys}
+        gmin.append(mn); gmax.append(mx)
+
+    # constant optimistic offset added to every loadout: enchant/prof flats + the max
+    # possible set bonus (every set live) -- monotone, so this only over-estimates.
+    set_raw, set_extra = _set_bonus_ceiling(setdata)
+    C = {}
+    for src in (static0, set_raw):
+        for k, v in src.items():
+            C[k] = C.get(k, 0.0) + v
+    bound_extra = dict(static1)
+    for k, v in set_extra.items():
+        bound_extra[k] = bound_extra.get(k, 0.0) + v
+
+    gear_lo = {k: sum(m[k] for m in gmin) for k in keys}
+    gear_hi = {k: sum(m[k] for m in gmax) for k in keys}
+    lo_C = {k: gear_lo.get(k, 0.0) + C.get(k, 0.0) for k in keys}
+    hi_C = {k: gear_hi.get(k, 0.0) + C.get(k, 0.0) for k in keys}
+    mid_C = {k: 0.5 * (lo_C[k] + hi_C[k]) for k in keys}
+    # g = safety * componentwise-max marginal over box corners (lo, mid, hi).
+    g = {}
+    for corner in (lo_C, mid_C, hi_C):
+        gc = _grad_upper(corner, bound_extra, prof, cfg, keys)
+        for k in keys:
+            g[k] = max(g.get(k, 0.0), gc[k])
+    for k in keys:
+        g[k] *= safety
+
+    # per-group linear gain ceiling above its min: max_item g.stats - g.min
+    def gdot(v):
+        return sum(g[k] * v.get(k, 0.0) for k in keys)
+
+    Vgain = []
+    for (kind, s, ch), mn in zip(groups, gmin):
+        if kind == "double":
+            allit = {id(it): it for x, y in ch for it in (x, y)}.values()
+            top = sorted((gdot(it.stats) for it in allit), reverse=True)[:2]
+            vmax = sum(top)
+        else:
+            vmax = max((gdot(it.stats) for it in ch), default=0.0)
+        Vgain.append(vmax - gdot(mn))
+
+    n = len(groups)
+    suffix_min = [{k: 0.0 for k in keys} for _ in range(n + 1)]
+    suffix_max = [{k: 0.0 for k in keys} for _ in range(n + 1)]
+    suffix_gain = [0.0] * (n + 1)
+    # per-group g-weighted value list (for the global-g gain); recomputed under local g.
+    group_items = []     # for each group, list of per-item stats dicts (single) or pair-sum
+    for kind, s, ch in groups:
+        if kind == "double":
+            allit = list({id(it): it for x, y in ch for it in (x, y)}.values())
+            group_items.append(("double", allit))
+        else:
+            group_items.append(("single", ch))
+    for d in range(n - 1, -1, -1):
+        for k in keys:
+            suffix_min[d][k] = gmin[d][k] + suffix_min[d + 1][k]
+            suffix_max[d][k] = gmax[d][k] + suffix_max[d + 1][k]
+        suffix_gain[d] = Vgain[d] + suffix_gain[d + 1]
+
+    # local-g recompute: tightens the bound over a node's (much smaller) box. Only worth it
+    # at shallow depth where boxes are large; deeper, the global-g suffix gain is fine.
+    LOCAL_G_MAXDEPTH = 7
+
+    def local_gain(depth, item_totals):
+        # box for the free slots at this node, plus C, plus assigned item_totals
+        base = {k: item_totals.get(k, 0.0) + C.get(k, 0.0) for k in keys}
+        lo = {k: base[k] + suffix_min[depth][k] for k in keys}
+        hi = {k: base[k] + suffix_max[depth][k] for k in keys}
+        mid = {k: 0.5 * (lo[k] + hi[k]) for k in keys}
+        gl = {}
+        for corner in (lo, mid, hi):
+            gc = _grad_upper(corner, bound_extra, prof, cfg, keys)
+            for k in keys:
+                gl[k] = max(gl.get(k, 0.0), gc[k] * safety)
+        gain = 0.0
+        for d in range(depth, n):
+            kind, items = group_items[d]
+            mn = gmin[d]
+            if kind == "double":
+                top = sorted((sum(gl[k] * it.stats.get(k, 0.0) for k in keys) for it in items), reverse=True)[:2]
+                vmax = sum(top)
+            else:
+                vmax = max((sum(gl[k] * it.stats.get(k, 0.0) for k in keys) for it in items), default=0.0)
+            gain += vmax - sum(gl[k] * mn[k] for k in keys)
+        return gain
+
+    # incumbent: caller-supplied, else a quick hybrid -> strong lower bound prunes hard.
+    if incumbent is not None:
+        best_lo, best_sc = dict(incumbent[0]), incumbent[1]
+    else:
+        best_lo, best_sc, _ = optimize_hybrid(pools, prof, cfg, setdata, static=static, locks=locks,
+                                              n_starts=6, climbs_per=4, perturb_k=3, intensify=8)
+
+    st = {"best_sc": best_sc, "best_lo": best_lo, "nodes": 0, "t0": _time.time(), "stopped": False}
+    eps = 1e-9
+
+    def ceiling(depth, item_totals):
+        tlo = dict(item_totals)
+        sm = suffix_min[depth]
+        for k in keys:
+            tlo[k] = tlo.get(k, 0.0) + sm[k] + C.get(k, 0.0)
+        anchor = _obj_no_penalty(tlo, bound_extra, prof, cfg)
+        gain = local_gain(depth, item_totals) if depth <= LOCAL_G_MAXDEPTH else suffix_gain[depth]
+        return anchor + gain
+
+    def recurse(depth, loadout, item_totals):
+        if st["stopped"]:
+            return
+        if time_budget is not None and (st["nodes"] & 4095) == 0 and _time.time() - st["t0"] > time_budget:
+            st["stopped"] = True; return
+        if depth == n:
+            sc = score(loadout, prof, cfg, setdata, static, item_totals=item_totals)
+            if sc > st["best_sc"] + eps:
+                st["best_sc"], st["best_lo"] = sc, dict(loadout)
+            return
+        st["nodes"] += 1
+        if ceiling(depth, item_totals) <= st["best_sc"] + eps:
+            return
+        kind, s, choices = groups[depth]
+        if kind == "single":
+            for it in choices:
+                loadout[(s, 0)] = it
+                tt = dict(item_totals)
+                for k, v in it.stats.items():
+                    tt[k] = tt.get(k, 0.0) + v
+                recurse(depth + 1, loadout, tt)
+                if st["stopped"]:
+                    break
+            loadout.pop((s, 0), None)
+        else:
+            for x, y in choices:
+                loadout[(s, 0)], loadout[(s, 1)] = x, y
+                tt = dict(item_totals)
+                for it in (x, y):
+                    for k, v in it.stats.items():
+                        tt[k] = tt.get(k, 0.0) + v
+                recurse(depth + 1, loadout, tt)
+                if st["stopped"]:
+                    break
+            loadout.pop((s, 0), None); loadout.pop((s, 1), None)
+
+    recurse(0, {}, {})
+    if _stats is not None:
+        _stats.update(nodes=st["nodes"], proven=not st["stopped"], groups=n,
+                      g=g, gear_lo=gear_lo, gear_hi=gear_hi)
+    return st["best_lo"], st["best_sc"]
+
+
+# --------------------------------------------------------------------------
+# Exact branch-and-bound solver (experimental)
+#
+# Provably-optimal gear search over the per-slot pools, replacing the greedy
+# hill-climb + random restarts. CORRECTNESS rests only on the upper bound being
+# admissible (never under-estimating the best score achievable in a subtree):
+# leaves are scored by the exact score(), so a loose bound costs speed, never
+# accuracy. The bound exploits compute() being monotone increasing in every stat
+# -- evaluate the objective at the stat-wise MAX of the unassigned slots, with all
+# penalties off, the meta assumed active, and every set bonus assumed live. That
+# is a valid optimistic ceiling; if it can't beat the incumbent we prune.
+# --------------------------------------------------------------------------
+import time as _time
+
+
+def _obj_no_penalty(totals, extra, prof, cfg):
+    """The score() objective WITHOUT the constraint penalties (penalties are <=1, so
+    this is an upper bound on score for any loadout with these totals)."""
+    c = compute(totals, prof, extra, meta_active=True)
+    eh = c["eh"]
+    obj = eh / (1.0 - cfg.avoid_weight * c["avoidance"] / 100.0) if cfg.objective == "survival" else eh
+    obj *= (1.0 + cfg.threat_weight * c["threat"] / 8000.0)
+    return obj
+
+
+def _set_bonus_ceiling(setdata):
+    """Optimistic over-estimate of all set-bonus stats at once: every set's every
+    tier active. Real active bonuses are always a subset, so this dominates any real
+    set contribution componentwise. Returns (raw_totals, extra)."""
+    raw, extra = {}, {}
+    for s in (setdata or {}).values():
+        for thresh, stats, d in s["tiers"]:
+            for k, v in stats.items():
+                if v <= 0:
+                    continue
+                tgt = extra if k in SPECIAL_KEYS else raw
+                tgt[k] = tgt.get(k, 0.0) + v
+    return raw, extra
+
+
+def optimize_exact(pools, prof, cfg, setdata, seed=None, static=None, locks=None,
+                   incumbent_restarts=6, time_budget=None, _stats=None):
+    """Drop-in for optimize(): returns (loadout, score), provably optimal over the
+    pools (subject to the time_budget). seed is ignored (deterministic)."""
+    locks = locks or {}
+    static0 = (static[0] if static else {})
+    static1 = (static[1] if static else {})
+
+    def cands(s, idx):
+        pool = pools[s]
+        locked = locks.get(s, [])
+        if not locked:
+            return pool
+        if s in DOUBLE_SLOTS:
+            if idx < len(locked):
+                return [it for it in pool if it.entry == locked[idx]]
+            return pool
+        return [it for it in pool if it.entry == locked[0]]
+
+    # Decision groups, one per slot (single = pick 1; double = pick an unordered pair),
+    # best-proxy first so good leaves and tight bounds surface early.
+    groups = []
+    for s in SLOT_ORDER:
+        if s in DOUBLE_SLOTS:
+            if s not in locks:
+                pool = sorted(pools[s], key=_proxy, reverse=True)
+                pairs = [(pool[i], pool[j]) for i in range(len(pool)) for j in range(i + 1, len(pool))
+                         if pool[i].entry != pool[j].entry]
+            else:
+                ca, cb = cands(s, 0), cands(s, 1)
+                pairs = [(x, y) for x in ca for y in cb if x.entry != y.entry]
+            if not pairs:
+                continue
+            pairs.sort(key=lambda xy: _proxy(xy[0]) + _proxy(xy[1]), reverse=True)
+            groups.append(("double", s, pairs))
+        else:
+            pool = sorted(cands(s, 0), key=_proxy, reverse=True)
+            if not pool:
+                continue
+            groups.append(("single", s, pool))
+
+    # Per-group stat-wise optimistic contribution (double = top-2 per stat), as suffix
+    # sums so the remaining-slot ceiling is O(1) per node.
+    def group_max(kind, choices):
+        if kind == "double":
+            # 2x the single-slot per-stat max dominates any real (distinct) pair.
+            mx = {k: 0.0 for k in STAT_KEYS}
+            for x, y in choices:
+                for it in (x, y):
+                    for k in STAT_KEYS:
+                        v = it.stats.get(k, 0.0)
+                        if v > mx[k]:
+                            mx[k] = v
+            return {k: 2.0 * mx[k] for k in STAT_KEYS}
+        return {k: max((it.stats.get(k, 0.0) for it in choices), default=0.0) for k in STAT_KEYS}
+
+    gmax = [group_max(g[0], g[2]) for g in groups]
+    suffix = [{k: 0.0 for k in STAT_KEYS} for _ in range(len(groups) + 1)]
+    for d in range(len(groups) - 1, -1, -1):
+        for k in STAT_KEYS:
+            suffix[d][k] = gmax[d][k] + suffix[d + 1][k]
+
+    set_raw, set_extra = _set_bonus_ceiling(setdata)
+    bound_extra = dict(static1)
+    for k, v in set_extra.items():
+        bound_extra[k] = bound_extra.get(k, 0.0) + v
+
+    # Incumbent: best of a few greedy restarts -> strong initial lower bound.
+    best_lo, best_sc = None, -1e18
+    for r in range(max(1, incumbent_restarts)):
+        lo, sc = optimize(pools, prof, cfg, setdata, seed=r, static=static, locks=locks)
+        if sc > best_sc:
+            best_sc, best_lo = sc, lo
+
+    st = {"best_sc": best_sc, "best_lo": best_lo, "nodes": 0, "t0": _time.time(), "stopped": False}
+    eps = 1e-9
+    ng = len(groups)
+
+    def ceiling(depth, base_totals):
+        opt = dict(base_totals)
+        for src in (suffix[depth], static0, set_raw):
+            for k, v in src.items():
+                opt[k] = opt.get(k, 0.0) + v
+        return _obj_no_penalty(opt, bound_extra, prof, cfg)
+
+    def recurse(depth, loadout, item_totals):
+        if st["stopped"]:
+            return
+        if time_budget is not None and (st["nodes"] & 4095) == 0 \
+           and _time.time() - st["t0"] > time_budget:
+            st["stopped"] = True
+            return
+        if depth == ng:
+            sc = score(loadout, prof, cfg, setdata, static, item_totals=item_totals)
+            if sc > st["best_sc"] + eps:
+                st["best_sc"], st["best_lo"] = sc, dict(loadout)
+            return
+        st["nodes"] += 1
+        if ceiling(depth, item_totals) <= st["best_sc"] + eps:
+            return
+        kind, s, choices = groups[depth]
+        if kind == "single":
+            for it in choices:
+                loadout[(s, 0)] = it
+                tt = dict(item_totals)
+                for k, v in it.stats.items():
+                    tt[k] = tt.get(k, 0.0) + v
+                recurse(depth + 1, loadout, tt)
+                if st["stopped"]:
+                    break
+            loadout.pop((s, 0), None)
+        else:
+            for x, y in choices:
+                loadout[(s, 0)], loadout[(s, 1)] = x, y
+                tt = dict(item_totals)
+                for it in (x, y):
+                    for k, v in it.stats.items():
+                        tt[k] = tt.get(k, 0.0) + v
+                recurse(depth + 1, loadout, tt)
+                if st["stopped"]:
+                    break
+            loadout.pop((s, 0), None)
+            loadout.pop((s, 1), None)
+
+    recurse(0, {}, {})
+    if _stats is not None:
+        _stats.update(nodes=st["nodes"], stopped=st["stopped"], proven=not st["stopped"],
+                      groups=ng)
+    return st["best_lo"], st["best_sc"]
+
+
 # --------------------------------------------------------------------------
 # Parallel profession/food sweep
 #
@@ -1034,6 +1523,15 @@ def _eval_setup(task):
     prof, cfg, setdata = _MP["prof"], _MP["cfg"], _MP["setdata"]
 
     def gear(static):
+        # Hybrid only on the THOROUGH stage (high restarts = re-optimizing the winning
+        # combo): that's where the reported build comes from, so it captures the multi-slot
+        # quality win. The cheap RANK stage (low restarts, 21 combos) stays plain best-of-N
+        # -- it only needs to rank combos, and the winner gets the hybrid pass anyway. This
+        # keeps total wall time ~= baseline while the final build is hybrid-optimal.
+        if globals().get("_USE_HYBRID") and restarts >= 20:
+            hlo, hsc, _ = optimize_hybrid(fpools, prof, cfg, setdata, static=static, locks=_MP["locks"],
+                                          n_starts=10, climbs_per=4, perturb_k=3, intensify=10, seed=0)
+            return hlo, hsc
         best_lo, best_sc = None, -1.0
         for r in range(restarts):
             lo, sc = optimize(fpools, prof, cfg, setdata, seed=r, static=static, locks=_MP["locks"])

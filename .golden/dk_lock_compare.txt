@@ -1,0 +1,149 @@
+==============================================================================
+ Blood DK Tank BiS - PHASE: ULD  (source-gated)
+==============================================================================
+ Professions + food: professions=Jewelcrafting+Engineering
+ Enchants (optimized per slot):
+   head     Mind Amplification Dish
+   shoulder Inscription of the Pinnacle (PvP)
+   back     Enchant Cloak - Mighty Armor
+   chest    Enchant Chest - Super Health
+   wrist    Enchant Bracers - Major Stamina
+   hands    Reticulated Armor Webbing
+   legs     Jormungar Leg Reinforcements
+   feet     Enchant Boots - Greater Fortitude
+ Tauren profile: BaseHP 8121, base stam 161/str 180/agi 108, hp x1.05
+   Race benefits (Tauren): +5% health
+   stam x1.051, str x1.081, body-armor x1.80, Frost Presence (+8% stam, -8% dmg taken)
+   +5% dodge, +25 def skill, +6 expertise, str->parry 0.25
+Slot     Item                              iLvl  Stam Armor Def Dge Pry Hit Exp Res Str
+------------------------------------------------------------------------------
+head     Warhelm of the Champion            239   207  1966   0   0   0  61   0   0 122
+neck     Frigid Strength of Hodir           239   111     0   0   0   0  40   0   0  78
+shoulder Shoulderplates of the Deconstruct  226   127  1761  47  44   0  43   0   0  84
+back     Titanskin Cloak                    239   126   162  71   0   0  24  31   0  48
+chest    Furious Gladiator's Dreadplate Ch  232   204  2369   8   8   0   0   0  86 105
+wrist    Mimiron's Inferno Couplings        226    94  1027  39  44   0  36   0   0  46
+hands    Furious Gladiator's Dreadplate Ga  232   163  1480   0   0   0   0   0  47  82
+waist    Belt of the Titans                 226   216  1321   0   0   0   0  40   0  69
+legs     Legplates of the Endless Void      239   246  2117  59  51  67   0   0   0 128
+feet     Greaves of the Iron Army           226   171  1614  50   0  57   0  43   0  55
+finger   Fate's Clutch                      239   126     0  48  39   0   0  41   0  51
+finger   Seal of Ulduar                     226   102   448   0   0  39   0  22   0  40
+trinket  Heart of Iron                      226   162     0   0  72   0   0   0   0   0
+trinket  Royal Seal of King Llane           219   155     0   0   0  63   0   0   0   0
+mainhand Dark Edge of Depravity             239   189     0   0   0   0  64   0   0   0
+relic    Sigil of Deflection                226     0     0   0  47   0   0   0   0   0
+------------------------------------------------------------------------------
+
+CONSTRAINTS
+  Hit           8.17%   (min 8.00%)        [OK ]
+  Expertise    27.59    (goal 26, soft)      [OK  ]
+  Crit immune   6.25%   (need 5.6%: def 3.62 + resil 2.63)  [OK ]
+              defense skill = 490  (540 = uncrittable by defense alone)
+
+AVOIDANCE (true diminishing returns; already balanced by the optimizer)
+  Dodge  22.55%   Parry  17.79%   Miss   8.34%   ->  Total  48.68%
+  char sheet (PRE-DR): Dodge  23.73%   Parry  21.05%   Miss   8.62%
+  (DK parry DR cap 47.0 < dodge cap 88.1, so optimal dodge > parry by design)
+
+SURVIVAL
+  Health            42,164
+  Armor             27,156   (62.01% physical mitigation vs lvl 83)
+  Effective HP     120,648   (HP x armor)
+  EH / (1-avoid)   149,822   (combined survival score)
+
+SET BONUSES (stat bonuses applied above; [ability]=proc, not scored)
+  [ON ] set 768 2pc: resil_rating+100            [Increased Resilience 100]
+  [ON ] set 768 2pc: (ability)                   [Attack Power 50]
+  [+2pc] set 768 4pc: (ability)                   [Runic Power Back on Snare/Root]
+  [+2pc] set 768 4pc: (ability)                   [Attack Power 150]
+
+GEMS (sockets matched for socket bonus where worthwhile)
+  head     Warhelm of the Champion         M:Austere+Y:Solid (no bonus)
+  neck     Frigid Strength of Hodir        B:Solid (bonus)
+  back     Titanskin Cloak                 R:Solid (no bonus)
+  chest    Furious Gladiator's Dreadplate  R:Regal+Y:Enduring (bonus)
+  hands    Furious Gladiator's Dreadplate  B:Solid (bonus)
+  waist    Belt of the Titans              R:Solid+B:Solid+P:Solid (no bonus)
+  legs     Legplates of the Endless Void   R:Solid+B:Solid+Y:Solid (no bonus)
+  feet     Greaves of the Iron Army        B:Solid+B:Solid (bonus)
+  finger   Fate's Clutch                   Y:Solid (no bonus)
+  finger   Seal of Ulduar                  B:Solid (bonus)
+  mainhand Dark Edge of Depravity          R:Solid+B:Solid (no bonus)
+  Meta: Austere Earthsiege Diamond ACTIVE (1 red, 18 blue gems; needs >=1 red + >=2 blue) -> +32 stam +2% armor
+
+PROCS / USE EFFECTS (stat procs averaged into stats above; others informational)
+  hands    Furious Gladiator's Dreadplate  Chains of Ice Frost Rune Refresh
+  trinket  Heart of Iron                   Heart of Iron ~16%
+  trinket  Royal Seal of King Llane        Royal Seal of King Llane ~16%
+  relic    Sigil of Deflection             Item - Death Knight T8 Tank Relic ~35%
+
+ALTERNATES (per-slot ranking with other slots fixed; % of BiS combined survival)
+  - if a not-quite-BiS item drops, anything in this list is a meaningful pickup.
+  head        BiS   Warhelm of the Champion                 iL239
+  neck        BiS   Frigid Strength of Hodir                iL239
+  neck        - 0.4%  Shard of the Crystal Forest             iL226
+  neck        - 0.8%  Spiked Battleguard Choker               iL226
+  shoulder    BiS   Shoulderplates of the Deconstructor     iL226
+  shoulder    - 0.6%  Conqueror's Darkruned Shoulderplates    iL226
+  shoulder    - 0.7%  Shoulderplates of the Eternal           iL226
+  back        BiS   Titanskin Cloak                         iL239
+  back        - 1.1%  Drape of the Skyborn                    iL239
+  back        - 1.8%  Cloak of the Makers                     iL226
+  chest       BiS   Furious Gladiator's Dreadplate Chestpi  iL232
+  chest       - 2.2%  Hateful Gladiator's Dreadplate Chestpi  iL200
+  chest       -97.2%  Titan-Forged Breastplate of Triumph     iL213
+  wrist       BiS   Mimiron's Inferno Couplings             iL226
+  wrist       - 0.5%  Titan-Forged Bracers of Triumph         iL226
+  wrist       - 0.9%  Decimator's Armguards                   iL226
+  hands       BiS   Furious Gladiator's Dreadplate Gauntle  iL232
+  hands       - 1.5%  Hateful Gladiator's Dreadplate Gauntle  iL200
+  hands       -97.1%  Handguards of Revitalization            iL239
+  waist       BiS   Belt of the Titans                      iL226
+  waist       - 0.6%  Starfall Girdle                         iL226
+  waist       - 1.2%  Indestructible Plate Girdle             iL226
+  legs        BiS   Legplates of the Endless Void           iL239
+  legs        - 0.2%  Saronite Plated Legguards               iL226
+  legs        - 1.4%  Titan-Forged Plate Legguards of Triump  iL232
+  feet        BiS   Greaves of the Iron Army                iL226
+  feet        - 1.5%  Spiked Deathdealers                     iL226
+  feet        - 1.8%  Sabatons of Endurance                   iL213
+  finger[0]   BiS   Fate's Clutch                           iL239
+  finger[0]   - 1.0%  Platinum Band of the Aesir              iL226
+  finger[0]   - 1.6%  The Leviathan's Coil                    iL226
+  finger[1]   BiS   Seal of Ulduar                          iL226
+  finger[1]   - 0.3%  The Leviathan's Coil                    iL226
+  finger[1]   - 0.4%  Signet of Winter                        iL219
+  trinket[0]  BiS   Heart of Iron                           iL226
+  trinket[0]  - 1.3%  Figurine - Monarch Crab                 iL200
+  trinket[0]  - 1.8%  Figurine - Ruby Hare                    iL200
+  trinket[1]  BiS   Royal Seal of King Llane                iL219
+  trinket[1]  - 0.9%  Figurine - Monarch Crab                 iL200
+  trinket[1]  - 1.3%  Figurine - Ruby Hare                    iL200
+  mainhand    BiS   Dark Edge of Depravity                  iL239
+  mainhand    - 0.2%  Hammer of Crushing Whispers             iL232
+  mainhand    - 1.7%  Earthshaper                             iL232
+  relic       BiS   Sigil of Deflection                     iL226
+  relic       - 0.3%  Sigil of the Unfaltering Knight         iL200
+
+=== COMPARE  (slot: trinket) ===
+  Stat          Heart of Iron                  Royal Seal of King Llane       
+  Item level    226                            219                            
+  Stamina       162                            155                            
+  Armor         0                              0                              
+  Def rating    0                              0                              
+  Dodge rating  72                             0                              
+  Parry rating  0                              63                             
+  Hit rating    0                              0                              
+  Exp rating    0                              0                              
+  Strength      0                              0                              
+  Agility       0                              0                              
+  Hit %         8.17                           8.17                           
+  Expertise     27.59                          27.59                          
+  Crit immune   6.25                           6.25                           
+  Avoidance %   48.68                          48.68                          
+  Effective HP  120,648                        120,648                        
+  EH/(1-avoid)  149,822                        149,822                        
+  Score (full)  215,855                        215,855                        
+  Verdict: tie
+

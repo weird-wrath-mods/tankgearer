@@ -52,6 +52,13 @@ SPECIALTY_PHASE = {
     49888: 4,                           # Shadow's Edge
 }
 
+# Quest rewards in SPECIALTY_PHASE that are gated by raid DIFFICULTY (10 vs 25), not merely by
+# phase: in the WEB pool they must follow the raid-size toggle (via their size-tagged
+# raid_sources), so their flat nonraid phase is dropped there. The CLI phase gate (size-blind)
+# still uses SPECIALTY_PHASE, so they stay phase-1 there. Without this a 25-man-only neck leaked
+# into a 10-man pool.
+RAID_SIZE_GATED_QUEST = {44659, 44660, 44664, 44665}   # Eye of Eternity 10/25 key-quest necks
+
 CACHE = Path("/home/august/projects/chromiecraft/data/dbc/phase_map.pkl")
 CACHE_VERSION = 14   # bump when source logic changes, to invalidate the cache
 
@@ -591,6 +598,12 @@ def pool_sources(sqldir, spell_path, skill_path, ec_path):
             if cand < nonraid.get(item, INF):
                 nonraid[item] = cand
                 changed = True
+    # Raid-difficulty-gated quest rewards: in the web pool, let their size-tagged raid_sources
+    # gate them (EoE 10 vs 25) instead of a flat phase, so a 25-man neck can't slip into a 10-man
+    # pool. Only drop the nonraid phase when raid_sources can actually gate the item.
+    for item in RAID_SIZE_GATED_QUEST:
+        if item in rs:
+            nonraid.pop(item, None)
     return rs, {k: v for k, v in nonraid.items() if v < INF}
 
 

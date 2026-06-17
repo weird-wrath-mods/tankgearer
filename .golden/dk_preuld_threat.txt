@@ -1,0 +1,123 @@
+==============================================================================
+ Blood DK Tank BiS - PHASE: PREULD  (source-gated)
+==============================================================================
+ Professions + food: professions=Jewelcrafting+Leatherworking
+ Enchants (optimized per slot):
+   head     Arcanum of the Stalwart Protector
+   shoulder Inscription of the Pinnacle (PvP)
+   back     Enchant Cloak - Mighty Armor
+   chest    Enchant Chest - Super Health
+   wrist    Fur Lining - Stamina
+   hands    Enchant Gloves - Major Agility
+   legs     Jormungar Leg Reinforcements
+   feet     Enchant Boots - Greater Fortitude
+ Tauren profile: BaseHP 8121, base stam 161/str 180/agi 108, hp x1.05
+   Race benefits (Tauren): +5% health
+   stam x1.051, str x1.081, body-armor x1.80, Frost Presence (+8% stam, -8% dmg taken)
+   +5% dodge, +25 def skill, +6 expertise, str->parry 0.25
+Slot     Item                              iLvl  Stam Armor Def Dge Pry Hit Exp Res Str
+------------------------------------------------------------------------------
+head     Tempered Titansteel Helm           200   224  1821  54   0   0   0   0   0  61
+neck     Heritage                           213    84     0  32  41   0  28   0   0  43
+shoulder Shoulderguards of the Undaunted    213    85  1723   0   0   0  75   0   0  75
+back     Platinum Mesh Cloak                213    84   154  38  37   0  32   0   0  41
+chest    Valorous Scourgeborne Chestguard   213   169  2298  53  59  53   0   0   0  92
+wrist    Bracers of the Unholy Knight       213   102  1005  38  23  26   0   0   0  48
+hands    Valorous Scourgeborne Handguards   213   129  1436  50  40   4  38   0   0  57
+waist    Ablative Chitin Girdle             213   160  1293  47   0  47  37   0   0  74
+legs     Legplates of Sovereignty           226   171  2054  86   0  57   0  66   0  82
+feet     Sabatons of Endurance              213   111  1580  55  43   0   0  38   0  57
+finger   Gatekeeper                         213    84   448   0  41   0  28   0   0  43
+finger   Signet of the Impregnable Fortres  213    84     0  56   0   0  27  21   0  38
+trinket  Figurine - Monarch Crab            200   123     0   0  50   0   0   0   0   0
+trinket  Figurine - Ruby Hare               200   122     0   0   0   0   0   0   0   0
+mainhand Inevitable Defeat                  213   120     0   0   0   0   0  78   0 100
+relic    Sigil of the Unfaltering Knight    200     0     0  18   0   0   0   0   0   0
+------------------------------------------------------------------------------
+
+CONSTRAINTS
+  Hit           8.08%   (min 8.00%)        [OK ]
+  Expertise    30.76    (goal 26, soft)      [OK  ]
+  Crit immune   5.61%   (need 5.6%: def 5.45 + resil 0.16)  [OK ]
+              defense skill = 536  (540 = uncrittable by defense alone)
+
+AVOIDANCE (true diminishing returns; already balanced by the optimizer)
+  Dodge  24.34%   Parry  18.02%   Miss   9.61%   ->  Total  51.96%
+  char sheet (PRE-DR): Dodge  26.05%   Parry  21.43%   Miss  10.45%
+  (DK parry DR cap 47.0 < dodge cap 88.1, so optimal dodge > parry by design)
+
+SURVIVAL
+  Health            36,291
+  Armor             25,434   (60.46% physical mitigation vs lvl 83)
+  Effective HP      99,758   (HP x armor)
+  EH / (1-avoid)   125,933   (combined survival score)
+
+SET BONUSES (stat bonuses applied above; [ability]=proc, not scored)
+  [ON ] set 793 2pc: (ability)                   [Increased Plague Strike Crit]
+  [+2pc] set 793 4pc: (ability)                   [Icebound Duration Increase]
+
+GEMS (sockets matched for socket bonus where worthwhile)
+  head     Tempered Titansteel Helm        M:Austere+B:Solid (bonus)
+  chest    Valorous Scourgeborne Chestgua  B:Solid+R:Regal (bonus)
+  wrist    Bracers of the Unholy Knight    R:Solid (no bonus)
+  hands    Valorous Scourgeborne Handguar  B:Solid (bonus)
+  waist    Ablative Chitin Girdle          B:Solid+P:Solid (bonus)
+  trinket  Figurine - Monarch Crab         B:Solid+Y:Solid (no bonus)
+  trinket  Figurine - Ruby Hare            R:Solid+R:Solid (no bonus)
+  Meta: Austere Earthsiege Diamond ACTIVE (1 red, 11 blue gems; needs >=1 red + >=2 blue) -> +32 stam +2% armor
+
+PROCS / USE EFFECTS (stat procs averaged into stats above; others informational)
+  trinket  Figurine - Monarch Crab         Figurine - Monarch Crab ~16%
+  trinket  Figurine - Ruby Hare            Ruby Hare
+  relic    Sigil of the Unfaltering Knigh  Icy Touch Defense Increase ~35%
+
+ALTERNATES (per-slot ranking with other slots fixed; % of BiS combined survival)
+  - if a not-quite-BiS item drops, anything in this list is a meaningful pickup.
+  head        BiS   Tempered Titansteel Helm                iL200
+  head        - 0.0%  Valorous Scourgeborne Faceguard         iL213
+  head        - 0.2%  Helm of Vital Protection                iL213
+  neck        BiS   Heritage                                iL213
+  neck        - 1.0%  Deadly Gladiator's Pendant of Victory   iL213
+  neck        -31.5%  Chained Military Gorget                 iL200
+  shoulder    BiS   Shoulderguards of the Undaunted         iL213
+  shoulder    -37.4%  Valorous Scourgeborne Shoulderplates    iL213
+  shoulder    -38.7%  Pauldrons of the Lightning Revenant     iL187
+  back        BiS   Platinum Mesh Cloak                     iL213
+  back        - 1.0%  Deadly Gladiator's Cloak of Victory     iL213
+  back        -30.9%  Cloak of Armed Strife                   iL200
+  chest       BiS   Valorous Scourgeborne Chestguard        iL213
+  chest       - 0.3%  Dragonstorm Breastplate                 iL213
+  chest       - 1.1%  Deadly Gladiator's Dreadplate Chestpie  iL213
+  wrist       BiS   Bracers of the Unholy Knight            iL213
+  wrist       - 0.5%  Bracers of Dalaran's Parapets           iL213
+  wrist       - 0.9%  Bindings of the Hapless Prey            iL213
+  hands       BiS   Valorous Scourgeborne Handguards        iL213
+  hands       -32.2%  Gauntlets of the Water Revenant         iL200
+  hands       -39.8%  Deadly Gladiator's Dreadplate Gauntlet  iL213
+  waist       BiS   Ablative Chitin Girdle                  iL213
+  waist       -39.6%  Deadly Gladiator's Girdle of Triumph    iL213
+  waist       -39.9%  Waistguard of Living Iron               iL200
+  legs        BiS   Legplates of Sovereignty                iL226
+  legs        - 1.8%  Deadly Gladiator's Dreadplate Legguard  iL213
+  legs        - 4.1%  Ley-Guardian's Legguards                iL200
+  feet        BiS   Sabatons of Endurance                   iL213
+  feet        - 0.1%  Deadly Gladiator's Greaves of Triumph   iL213
+  feet        - 0.4%  Titan-Forged Greaves of Triumph         iL200
+  finger[0]   BiS   Gatekeeper                              iL213
+  finger[0]   - 1.8%  Deadly Gladiator's Band of Victory      iL213
+  finger[0]   - 2.5%  Strong-Handed Ring                      iL213
+  finger[1]   BiS   Signet of the Impregnable Fortress      iL213
+  finger[1]   -97.0%  Deadly Gladiator's Band of Victory      iL213
+  finger[1]   -97.0%  Deflection Band                         iL200
+  trinket[0]  BiS   Figurine - Monarch Crab                 iL200
+  trinket[0]  - 0.8%  Essence of Gossamer                     iL200
+  trinket[0]  - 1.9%  Defender's Code                         iL213
+  trinket[1]  BiS   Figurine - Ruby Hare                    iL200
+  trinket[1]  - 0.4%  Essence of Gossamer                     iL200
+  trinket[1]  - 1.4%  Defender's Code                         iL213
+  mainhand    BiS   Inevitable Defeat                       iL213
+  mainhand    - 1.3%  The Jawbone                             iL213
+  mainhand    - 2.5%  Betrayer of Humanity                    iL226
+  relic       BiS   Sigil of the Unfaltering Knight         iL200
+THREAT_STATS_JSON: {"phase": "preuld", "dodge": 24.339, "parry": 18.015, "gear_str": 811.0, "gear_agi": 122.0, "hit_rating": 265.0, "exp_rating": 203.0, "crit_rating": 0.0, "haste_rating": 0.0, "arpen": 0.0, "racial_hit_pct": 0.0, "racial_exp_pts": 6.0, "mainhand_entry": 40406, "mainhand_subclass": 0, "relic_entry": 40714, "final_hit_pct": 8.082, "final_expertise": 30.764}
+

@@ -1,0 +1,129 @@
+==============================================================================
+ Blood DK Tank BiS - PHASE: (UNGATED)
+==============================================================================
+ Professions + food: professions=Jewelcrafting+Engineering
+ Enchants (optimized per slot):
+   head     Mind Amplification Dish
+   shoulder Inscription of the Pinnacle (PvP)
+   back     Enchant Cloak - Mighty Armor
+   chest    Enchant Chest - Super Health
+   wrist    Enchant Bracers - Major Stamina
+   hands    Reticulated Armor Webbing
+   legs     Jormungar Leg Reinforcements
+   feet     Enchant Boots - Greater Fortitude
+ Tauren profile: BaseHP 8121, base stam 161/str 180/agi 108, hp x1.05
+   Race benefits (Tauren): +5% health
+   stam x1.051, str x1.081, body-armor x1.80, Frost Presence (+8% stam, -8% dmg taken)
+   +5% dodge, +25 def skill, +6 expertise, str->parry 0.25
+Slot     Item                              iLvl  Stam Armor Def Dge Pry Hit Exp Res Str
+------------------------------------------------------------------------------
+head     Broken Ram Skull Helm              277   301  2239 122 106   0  85   0   0 139
+neck     Bile-Encrusted Medallion           277   171   756  54  46   0   0   0   0 102
+shoulder Raging Behemoth's Shoulderplates   277   215  2067   0   0   0  74   0   0 139
+back     Sentinel's Winter Cloak            264   154   737  48  48   0   0   0   0  90
+chest    Cataclysmic Chestguard             264   297  3817 108   0   0   0  82   0 123
+wrist    Gargoyle Spit Bracers              264   154  1869  48  42   0   0   0   0  82
+hands    Sanctified Scourgelord Handguards  277   222  2871  90   0   0  69   0   0 103
+waist    Verdigris Chain Belt               264   241  2143  63  10  63   0   0   0 120
+legs     Pillars of Might                   264   297  3500   0  69  77   0   0   0 162
+feet     Treads of Impending Resurrection   284   275  1939  68  68  68   0   0   0 145
+finger   Ashen Band of Endless Courage      277   160   840  59  59   0  55   0   0  68
+finger   Devium's Eternally Cold Ring       277   171   756  54  46   0   0   0   0 102
+trinket  Sindragosa's Flawless Fang         277   258     0   0   0   0   0   0   0   0
+trinket  The Black Heart                    200   126  2469   0   0   0   0   0   0   0
+mainhand Glorenzelg, High-Blade of the Sil  284   312     0   0   0   0   0 114   0 198
+relic    ObsoleteSigil of Pestilential Tou  150    53     0   0   0   0  10   0   0  15
+------------------------------------------------------------------------------
+
+CONSTRAINTS
+  Hit           8.94%   (min 8.00%)        [OK ]
+  Expertise    29.91    (goal 26, soft)      [OK  ]
+  Crit immune   6.97%   (need 5.6%: def 6.81 + resil 0.16)  [OK ]
+              defense skill = 570  (540 = uncrittable by defense alone)
+
+AVOIDANCE (true diminishing returns; already balanced by the optimizer)
+  Dodge  27.03%   Parry  21.40%   Miss  10.40%   ->  Total  58.83%
+  char sheet (PRE-DR): Dodge  29.75%   Parry  27.89%   Miss  11.81%
+  (DK parry DR cap 47.0 < dodge cap 88.1, so optimal dodge > parry by design)
+
+SURVIVAL
+  Health            54,173
+  Armor             40,197   (70.73% physical mitigation vs lvl 83)
+  Effective HP     201,171   (HP x armor)
+
+SET BONUSES: none active (individual items outscored completing a set;
+  tier proc bonuses are not scored - use --require-set SID:N to force one)
+
+GEMS (sockets matched for socket bonus where worthwhile)
+  head     Broken Ram Skull Helm           M:Austere+R:Solid (no bonus)
+  neck     Bile-Encrusted Medallion        R:Solid (no bonus)
+  shoulder Raging Behemoth's Shoulderplat  Y:Solid+R:Solid (no bonus)
+  back     Sentinel's Winter Cloak         Y:Solid (no bonus)
+  chest    Cataclysmic Chestguard          Y:Solid+B:Solid+R:Solid (no bonus)
+  wrist    Gargoyle Spit Bracers           Y:Solid (no bonus)
+  hands    Sanctified Scourgelord Handgua  Y:Solid (no bonus)
+  waist    Verdigris Chain Belt            R:Regal+B:Solid+P:Solid (bonus)
+  legs     Pillars of Might                R:Solid+Y:Solid+B:Solid (no bonus)
+  feet     Treads of Impending Resurrecti  B:Solid+B:Solid (bonus)
+  finger   Ashen Band of Endless Courage   Y:Solid (no bonus)
+  finger   Devium's Eternally Cold Ring    R:Solid (no bonus)
+  mainhand Glorenzelg, High-Blade of the   R:Solid+R:Solid+R:Solid (no bonus)
+  relic    ObsoleteSigil of Pestilential   P:Solid (bonus)
+  Meta: Austere Earthsiege Diamond ACTIVE (1 red, 24 blue gems; needs >=1 red + >=2 blue) -> +32 stam +2% armor
+
+PROCS / USE EFFECTS (stat procs averaged into stats above; others informational)
+  finger   Ashen Band of Endless Courage   Icecrown - Reputation Ring - Tank Path, Item - Icecrown Reputation Ring Tank Trigger ~35%
+  trinket  Sindragosa's Flawless Fang      Aegis of Dalaran
+  trinket  The Black Heart                 Coliseum 5 Tank Trinket ~35%
+
+ALTERNATES (per-slot ranking with other slots fixed; % of BiS combined survival)
+  - if a not-quite-BiS item drops, anything in this list is a meaningful pickup.
+  head        BiS   Broken Ram Skull Helm                   iL277
+  head        - 0.1%  Landsoul's Horned Greathelm             iL277
+  head        - 2.3%  Frostforged Greathelm                   iL245
+  neck        BiS   Bile-Encrusted Medallion                iL277
+  neck        - 1.1%  Noose of Malachite                      iL277
+  neck        - 1.2%  Lana'thel's Chain of Flagellation       iL277
+  shoulder    BiS   Raging Behemoth's Shoulderplates        iL277
+  shoulder    - 0.6%  Scalpel-Sharpening Shoulderguards       iL264
+  shoulder    - 0.7%  Spaulders of the Blood Princes          iL264
+  back        BiS   Sentinel's Winter Cloak                 iL264
+  back        - 0.4%  Royal Crimson Cloak                     iL277
+  back        - 0.6%  Magni's Resolution                      iL272
+  chest       BiS   Cataclysmic Chestguard                  iL264
+  chest       - 1.5%  Sanctified Scourgelord Chestguard       iL277
+  chest       - 2.9%  Chestplate of the Towering Monstrosity  iL258
+  wrist       BiS   Gargoyle Spit Bracers                   iL264
+  wrist       - 0.6%  Bracers of Dark Reckoning               iL277
+  wrist       - 0.6%  Polar Bear Claw Bracers                 iL277
+  hands       BiS   Sanctified Scourgelord Handguards       iL277
+  hands       - 2.1%  Festering Fingerguards                  iL264
+  hands       - 2.4%  Sanctified Scourgelord Gauntlets        iL277
+  waist       BiS   Verdigris Chain Belt                    iL264
+  waist       - 0.3%  Belt of Broken Bones                    iL277
+  waist       - 1.0%  Coldwraith Links                        iL277
+  legs        BiS   Pillars of Might                        iL264
+  legs        - 0.6%  Legguards of Lost Hope                  iL277
+  legs        - 1.0%  Sanctified Scourgelord Legguards        iL277
+  feet        BiS   Treads of Impending Resurrection        iL284
+  feet        - 0.3%  Apocalypse's Advance                    iL284
+  feet        - 0.8%  Grinning Skull Greatboots               iL277
+  finger[0]   BiS   Ashen Band of Endless Courage           iL277
+  finger[0]   - 0.8%  Ashen Band of Unmatched Courage         iL268
+  finger[0]   - 1.6%  Abomination's Bloody Ring               iL264
+  finger[1]   BiS   Devium's Eternally Cold Ring            iL277
+  finger[1]   - 0.6%  Devium's Eternally Cold Ring            iL264
+  finger[1]   - 0.7%  Ashen Band of Unmatched Courage         iL268
+  trinket[0]  BiS   Sindragosa's Flawless Fang              iL277
+  trinket[0]  - 0.7%  Corroded Skeleton Key                   iL264
+  trinket[0]  - 0.7%  Sindragosa's Flawless Fang              iL264
+  trinket[1]  BiS   The Black Heart                         iL200
+  trinket[1]  - 2.2%  Corroded Skeleton Key                   iL264
+  trinket[1]  - 2.2%  Sindragosa's Flawless Fang              iL264
+  mainhand    BiS   Glorenzelg, High-Blade of the Silver H  iL284
+  mainhand    - 3.5%  Ramaladni's Blade of Culling            iL264
+  mainhand    - 4.6%  Oxheart                                 iL264
+  relic       BiS   ObsoleteSigil of Pestilential Touch     iL150
+  relic       - 0.8%  Sigil of Virulence                      iL245
+  relic       - 1.4%  Sigil of the Unfaltering Knight         iL200
+

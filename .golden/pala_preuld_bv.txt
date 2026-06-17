@@ -1,0 +1,137 @@
+====================================================================================
+ Prot Paladin Tank BiS - PHASE: PREULD  (source-gated)  [MAX BLOCK VALUE]
+====================================================================================
+ Professions + food: professions=Blacksmithing+Jewelcrafting
+ Enchants (optimized per slot):
+   head     Arcanum of the Stalwart Protector
+   shoulder Inscription of the Pinnacle (PvP)
+   back     Enchant Cloak - Mighty Armor
+   chest    Enchant Chest - Super Health
+   wrist    Enchant Bracers - Expertise
+   hands    Enchant Gloves - Expertise
+   legs     Jormungar Leg Reinforcements
+   feet     Enchant Boots - Icewalker
+ Bloodelf profile: BaseHP 6934, base stam 143/str 148/agi 92, hp x1
+   stam x1.145, str x1.150, body-armor x1.12, dmg taken x0.884
+   +30% block (Holy Shield), block-value x1.3 (Redoubt), +6 expertise
+Slot     Item                            iLvl  Stam Armor Def Dge Pry Blk Hit Exp Res Str
+------------------------------------------------------------------------------------
+head     Valorous Redemption Faceguard    213   189  1867  66   0   0   0   0  41   0  80
+neck     Deadly Gladiator's Pendant of V  213    84     0   0   0   0   0  38   0  37   0
+shoulder Shoulderguards of the Undaunted  213    85  1723   0   0   0   0  75   0   0  75
+back     Shadow of the Ghoul              213    84   154  38   0   0  29   0   0   0  56
+chest    Undiminished Battleplate         213   115  2298   0   0   0   0 100  51   0 100
+wrist    Bindings of the Hapless Prey     213    84  1005  37   0   0  25   0   0   0  56
+hands    Gauntlets of the Disobedient     213   112  1436  50   0   0  36   0   0   0  74
+waist    Waistguard of the Tutor          200   127  1261  34   0   0  36   0   0   0  67
+legs     Valorous Redemption Legguards    213   151  2011  70   0   0  52   0   0   0 100
+feet     Inexorable Sabatons              213   112  1580  32   0   0  33   0   0   0  74
+finger   Unsmashable Heavy Band           200    64     0  30   0   0   0   0   0   0  43
+finger   Signet of the Impregnable Fortr  213    84     0  56   0   0   0  27  21   0  38
+trinket  Gnomeregan Auto-Blocker 600      110     0     0   0   0   0   0   0   0   0   0
+trinket  Darkmoon Card: Berserker!        200     0     0   0   0   0   0   0   0 100   0
+mainhand Last Laugh                       226    73     0  31   0  34   0  24   0   0  37
+offhand  The Skull of Ruin                200    75  7530  27   0   0  25   0   0   0  50
+relic    Libram of Obstruction            200     0     0   0   0   0   0   0   0   0   0
+------------------------------------------------------------------------------------
+
+CONSTRAINTS
+  Hit           8.42%   (min 8.00%)        [OK ]
+  Expertise    23.44    (goal 26, soft)      [soft]
+  Crit immune   5.61%   (need 5.6%: def 3.99 + resil 1.61)  [OK ]
+              defense skill = 500  (540 = uncrittable by defense alone)
+
+AVOIDANCE (dodge/parry/miss post-DR; block has no DR; Holy Shield shown separately)
+  Dodge   9.37%   Parry   9.49%   Miss   8.31%   Block  23.39% (+30% Holy Shield)
+  char sheet (PRE-DR): Dodge   9.39%   Parry   9.74%   Miss   8.99%
+  (parry DR cap 47.0 < dodge cap 88.1, so optimal dodge > parry by design)
+
+UNHITTABLE / BLOCK CAP (vs level-83 boss combat table)
+  miss+dodge+parry+block (char, incl. Holy Shield) =  80.56%   (need 102.10% to block-cap)
+  combat-table coverage (after boss skill reduction) =  78.46%   (100% = unhittable)  [not block-capped]
+  short by 21.54% coverage -> ~353 more block rating (or dodge/parry/def) needed
+
+SURVIVAL
+  Health            27,578
+  Armor             23,405   (58.45% physical mitigation vs lvl 83)
+  Block value        2,862   (flat reduction on every blocked hit)
+  Effective HP      75,052   (HP x armor x dmg-taken)
+  Survival score    99,031   (EH boosted by avoidance@0.4 + block@0.25)
+
+SET BONUSES (stat bonuses applied above; [ability]=proc, not scored)
+  [ON ] set 791 2pc: (ability)                   [Hammer of Righteousness Boost]
+  [+2pc] set 791 4pc: (ability)                   [Divine Protection Duration]
+
+GEMS (sockets matched for socket bonus where worthwhile)
+  head     Valorous Redemption Faceguard   M:Austere+B:Solid (bonus)
+  waist    Waistguard of the Tutor         P:Solid (bonus)
+  legs     Valorous Redemption Legguards   B:Enduring+B:Enduring (bonus)
+  feet     Inexorable Sabatons             Y:Enduring (bonus)
+  Meta: Austere Earthsiege Diamond INACTIVE (0 red, 5 blue gems; needs >=1 red + >=2 blue) -> +32 stam +2% armor
+
+PROCS / USE EFFECTS (stat procs averaged into stats above; others informational)
+  head     Valorous Redemption Faceguard   Block Value 153
+  back     Shadow of the Ghoul             Block Value 54
+  wrist    Bindings of the Hapless Prey    Block Value 78
+  hands    Gauntlets of the Disobedient    Block Value 87
+  waist    Waistguard of the Tutor         Block Value 102
+  legs     Valorous Redemption Legguards   Block Value 108
+  feet     Inexorable Sabatons             Block Value 153
+  finger   Unsmashable Heavy Band          Block Value 81
+  trinket  Gnomeregan Auto-Blocker 600     Block Value 117, Gnome Ingenuity ~33%
+  trinket  Darkmoon Card: Berserker!       Berserker!
+  offhand  The Skull of Ruin               Block Value 75
+  relic    Libram of Obstruction           Libram of Obstruction
+
+ALTERNATES (per-slot ranking with other slots fixed; % of BiS combined survival)
+  - if a not-quite-BiS item drops, anything in this list is a meaningful pickup.
+  head        BiS   Valorous Redemption Faceguard           iL213
+  head        - 7.6%  Helm of Vital Protection                iL213
+  head        - 8.9%  Titan-Forged Plate Helm of Triumph      iL200
+  neck        BiS   Deadly Gladiator's Pendant of Victory   iL213
+  neck        -96.9%  Heritage                                iL213
+  neck        -97.1%  Fool's Trial                            iL213
+  shoulder    BiS   Shoulderguards of the Undaunted         iL213
+  shoulder    -35.0%  Valorous Redemption Shoulderplates      iL213
+  shoulder    -36.1%  Pauldrons of the Lightning Revenant     iL187
+  back        BiS   Shadow of the Ghoul                     iL213
+  back        - 2.0%  Gale-Proof Cloak                        iL200
+  back        - 2.7%  Platinum Mesh Cloak                     iL213
+  chest       BiS   Undiminished Battleplate                iL213
+  chest       -37.6%  Wing Commander's Breastplate            iL187
+  chest       -41.4%  Sun-Emblazoned Chestplate               iL200
+  wrist       BiS   Bindings of the Hapless Prey            iL213
+  wrist       - 3.5%  Bracers of the Unholy Knight            iL213
+  wrist       - 3.5%  Deadly Gladiator's Bracers of Triumph   iL213
+  hands       BiS   Gauntlets of the Disobedient            iL213
+  hands       - 4.2%  Valorous Redemption Handguards          iL213
+  hands       - 4.2%  Deadly Gladiator's Scaled Gauntlets     iL213
+  waist       BiS   Waistguard of the Tutor                 iL200
+  waist       - 0.9%  Skadi's Iron Belt                       iL200
+  waist       - 2.7%  Girdle of Mighty Resolve                iL141
+  legs        BiS   Valorous Redemption Legguards           iL213
+  legs        - 0.6%  Legplates of Inescapable Death          iL200
+  legs        - 4.0%  Legplates of Sovereignty                iL226
+  feet        BiS   Inexorable Sabatons                     iL213
+  feet        - 3.2%  Slaughterhouse Sabatons                 iL187
+  feet        - 3.2%  Toxin-Tempered Sabatons                 iL187
+  finger[0]   BiS   Unsmashable Heavy Band                  iL200
+  finger[0]   - 0.3%  Ring of Hardened Resolve                iL154
+  finger[0]   - 1.3%  Band of the Eternal Defender            iL152
+  finger[1]   BiS   Signet of the Impregnable Fortress      iL213
+  finger[1]   -97.0%  Deadly Gladiator's Band of Victory      iL213
+  finger[1]   -97.0%  Dragonflight Great-Ring                 iL187
+  trinket[0]  BiS   Gnomeregan Auto-Blocker 600             iL110
+  trinket[0]  - 0.0%  Coren's Lucky Coin                      iL110
+  trinket[0]  - 1.7%  Lavanthor's Talisman                    iL200
+  trinket[1]  BiS   Darkmoon Card: Berserker!               iL200
+  trinket[1]  -97.0%  Medallion of the Horde                  iL200
+  trinket[1]  -97.0%  Medallion of the Alliance               iL200
+  mainhand    BiS   Last Laugh                              iL226
+  mainhand    - 0.2%  Broken Promise                          iL213
+  mainhand    - 2.2%  Red Sword of Courage                    iL200
+  offhand     BiS   The Skull of Ruin                       iL200
+  offhand     - 2.2%  Barricade of Eternity                   iL213
+  offhand     - 2.5%  Wall of Terror                          iL226
+  relic       BiS   Libram of Obstruction                   iL200
+

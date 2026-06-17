@@ -1,0 +1,154 @@
+====================================================================================
+ Prot Paladin Tank BiS - PHASE: ULD  (source-gated)
+====================================================================================
+ Professions + food: professions=Engineering+Leatherworking
+ Enchants (optimized per slot):
+   head     Arcanum of the Stalwart Protector
+   shoulder Inscription of the Pinnacle (PvP)
+   back     Enchant Cloak - Mighty Armor
+   chest    Enchant Chest - Super Health
+   wrist    Fur Lining - Stamina
+   hands    Reticulated Armor Webbing
+   legs     Jormungar Leg Reinforcements
+   feet     Enchant Boots - Greater Fortitude
+ Bloodelf profile: BaseHP 6934, base stam 143/str 148/agi 92, hp x1
+   stam x1.145, str x1.150, body-armor x1.12, dmg taken x0.884
+   +30% block (Holy Shield), block-value x1.3 (Redoubt), +6 expertise
+Slot     Item                            iLvl  Stam Armor Def Dge Pry Blk Hit Exp Res Str
+------------------------------------------------------------------------------------
+head     Valorous Redemption Faceguard    213   189  1867  66   0   0   0   0  41   0  80
+neck     Frigid Strength of Hodir         239   111     0   0   0   0   0  40   0   0  78
+shoulder Shoulderplates of the Deconstru  226   127  1761  47  44   0   0  43   0   0  84
+back     Titanskin Cloak                  239   114   162  71   0   0   0  24  31   0  56
+chest    Titan-Forged Breastplate of Tri  213   210  2298   0   0   0   0  51   0  66  85
+wrist    Titan-Forged Bracers of Triumph  226    95  1027   0   0   0   0  42   0  42  63
+hands    Handguards of Revitalization     239   187  1512  44  44  46   0   0   0   0  84
+waist    Indestructible Plate Girdle      226   193  1321  36  45  37   0   0   0   0  84
+legs     Titan-Forged Plate Legguards of  232   241  2073   0   0   0   0  64   0  80 104
+feet     Greaves of the Iron Army         226   171  1614  50   0  57   0   0  43   0  55
+finger   Fate's Clutch                    239   126     0  48  39   0   0   0  41   0  51
+finger   The Leviathan's Coil             226    94   448  32  34   0   0   0   0   0  63
+trinket  Heart of Iron                    226   162     0   0  72   0   0   0   0   0   0
+trinket  Royal Seal of King Llane         219   155     0   0   0  63   0   0   0   0   0
+mainhand Sorthalis, Hammer of the Watche  239   100     0  29   0  36   0   0  32   0  40
+offhand  Bulwark of Algalon               239   126  8130  42  29   0  37   0   0   0  71
+relic    Libram of Obstruction            200     0     0   0   0   0   0   0   0   0   0
+------------------------------------------------------------------------------------
+
+CONSTRAINTS
+  Hit           8.05%   (min 8.00%)        [OK ]
+  Expertise    28.93    (goal 26, soft)      [OK  ]
+  Crit immune   6.10%   (need 5.6%: def 3.94 + resil 2.15)  [OK ]
+              defense skill = 499  (540 = uncrittable by defense alone)
+
+AVOIDANCE (dodge/parry/miss post-DR; block has no DR; Holy Shield shown separately)
+  Dodge  15.29%   Parry  13.01%   Miss   8.28%   Block  11.20% (+30% Holy Shield)
+  char sheet (PRE-DR): Dodge  16.13%   Parry  14.23%   Miss   8.94%
+  (parry DR cap 47.0 < dodge cap 88.1, so optimal dodge > parry by design)
+
+UNHITTABLE / BLOCK CAP (vs level-83 boss combat table)
+  miss+dodge+parry+block (char, incl. Holy Shield) =  77.78%   (need 102.10% to block-cap)
+  combat-table coverage (after boss skill reduction) =  75.68%   (100% = unhittable)  [not block-capped]
+  short by 24.32% coverage -> ~399 more block rating (or dodge/parry/def) needed
+
+SURVIVAL
+  Health            38,969
+  Armor             26,206   (61.17% physical mitigation vs lvl 83)
+  Block value        1,795   (flat reduction on every blocked hit)
+  Effective HP     113,472   (HP x armor x dmg-taken)
+  Survival score   151,158   (EH boosted by avoidance@0.4 + block@0.25)
+
+SET BONUSES: none active (individual items outscored completing a set;
+  tier proc bonuses are not scored - use --require-set SID:N to force one)
+
+GEMS (sockets matched for socket bonus where worthwhile)
+  head     Valorous Redemption Faceguard   M:Austere+B:Solid (bonus)
+  neck     Frigid Strength of Hodir        B:Solid (bonus)
+  back     Titanskin Cloak                 R:Sovereign (bonus)
+  chest    Titan-Forged Breastplate of Tr  R:Solid+Y:Solid (no bonus)
+  hands    Handguards of Revitalization    R:Solid+Y:Solid (no bonus)
+  waist    Indestructible Plate Girdle     B:Solid+R:Solid+P:Solid (no bonus)
+  legs     Titan-Forged Plate Legguards o  R:Solid+B:Solid (no bonus)
+  feet     Greaves of the Iron Army        B:Solid+B:Solid (bonus)
+  finger   Fate's Clutch                   Y:Solid (no bonus)
+  mainhand Sorthalis, Hammer of the Watch  R:Solid (no bonus)
+  offhand  Bulwark of Algalon              B:Solid (bonus)
+  Meta: Austere Earthsiege Diamond ACTIVE (1 red, 17 blue gems; needs >=1 red + >=2 blue) -> +32 stam +2% armor
+
+PROCS / USE EFFECTS (stat procs averaged into stats above; others informational)
+  head     Valorous Redemption Faceguard   Block Value 153
+  trinket  Heart of Iron                   Heart of Iron ~16%
+  trinket  Royal Seal of King Llane        Royal Seal of King Llane ~16%
+  relic    Libram of Obstruction           Libram of Obstruction
+
+ALTERNATES (per-slot ranking with other slots fixed; % of BiS combined survival)
+  - if a not-quite-BiS item drops, anything in this list is a meaningful pickup.
+  head        BiS   Valorous Redemption Faceguard           iL213
+  neck        BiS   Frigid Strength of Hodir                iL239
+  neck        - 0.2%  Shard of the Crystal Forest             iL226
+  neck        - 0.8%  Spiked Battleguard Choker               iL226
+  shoulder    BiS   Shoulderplates of the Deconstructor     iL226
+  shoulder    - 2.1%  Shoulderguards of the Undaunted         iL213
+  shoulder    - 2.8%  Pauldrons of the Lightning Revenant     iL187
+  back        BiS   Titanskin Cloak                         iL239
+  back        - 3.2%  Cloak of the Makers                     iL226
+  back        - 3.5%  Saronite Animus Cloak                   iL219
+  chest       BiS   Titan-Forged Breastplate of Triumph     iL213
+  chest       - 1.8%  Sun-Emblazoned Chestplate               iL200
+  chest       -33.9%  Breastplate of Tormented Rage           iL213
+  wrist       BiS   Titan-Forged Bracers of Triumph         iL226
+  wrist       - 0.6%  Bracers of Unrelenting Attack           iL213
+  wrist       -30.7%  Mimiron's Inferno Couplings             iL226
+  hands       BiS   Handguards of Revitalization            iL239
+  hands       - 1.8%  Handguards of the Enclave               iL226
+  hands       - 1.8%  Gauntlets of the Royal Watch            iL226
+  waist       BiS   Indestructible Plate Girdle             iL226
+  waist       - 0.3%  Belt of the Titans                      iL226
+  waist       - 0.4%  Belt of Colossal Rage                   iL239
+  legs        BiS   Titan-Forged Plate Legguards of Triump  iL232
+  legs        -34.5%  Dragon Brood Legguards                  iL213
+  legs        -36.2%  Bolstered Legplates                     iL200
+  feet        BiS   Greaves of the Iron Army                iL226
+  feet        - 1.1%  Spiked Deathdealers                     iL226
+  feet        - 1.8%  Battlelord's Plate Boots                iL226
+  finger[0]   BiS   Fate's Clutch                           iL239
+  finger[0]   - 0.6%  Seal of Ulduar                          iL226
+  finger[0]   - 1.1%  Platinum Band of the Aesir              iL226
+  finger[1]   BiS   The Leviathan's Coil                    iL226
+  finger[1]   - 0.2%  Signet of Winter                        iL219
+  finger[1]   - 0.2%  Seal of Ulduar                          iL226
+  trinket[0]  BiS   Heart of Iron                           iL226
+  trinket[0]  - 2.2%  Essence of Gossamer                     iL200
+  trinket[0]  - 2.5%  Furnace Stone                           iL219
+  trinket[1]  BiS   Royal Seal of King Llane                iL219
+  trinket[1]  - 1.8%  Essence of Gossamer                     iL200
+  trinket[1]  - 2.2%  Furnace Stone                           iL219
+  mainhand    BiS   Sorthalis, Hammer of the Watchers       iL239
+  mainhand    - 0.9%  Shiver                                  iL232
+  mainhand    - 1.4%  Furious Gladiator's Handaxe             iL239
+  offhand     BiS   Bulwark of Algalon                      iL239
+  offhand     - 0.2%  The Boreal Guard                        iL232
+  offhand     - 1.8%  Wall of Terror                          iL226
+  relic       BiS   Libram of Obstruction                   iL200
+
+=== COMPARE  (slot: offhand) ===
+  Stat          Barricade of Eternity          Wall of Terror                 
+  Item level    213                            226                            
+  Stamina       84                             94                             
+  Armor         7722                           7890                           
+  Def rating    41                             42                             
+  Dodge rating  0                              24                             
+  Parry rating  32                             0                              
+  Hit rating    0                              0                              
+  Exp rating    28                             0                              
+  Strength      43                             63                             
+  Agility       0                              0                              
+  Hit %         8.05                           8.05                           
+  Expertise     32.35                          28.93                          
+  Crit immune   6.09                           6.10                           
+  Avoidance %   36.54                          36.49                          
+  Effective HP  110,874                        111,698                        
+  EH/(1-avoid)  129,851                        130,787                        
+  Score (full)  203,470                        206,132                        
+  Verdict: Wall of Terror is better by 1.29% (score)
+

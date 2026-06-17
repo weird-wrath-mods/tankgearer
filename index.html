@@ -115,7 +115,7 @@
     </div>
 
     <label>Thoroughness (random restarts)</label>
-    <input type="number" id="restarts" value="20" min="4" max="80" step="2">
+    <input type="number" id="restarts" value="40" min="4" max="80" step="2">
     <div class="hint">Higher = better builds, slower. CLI default is 40; 20 is a good browser balance.</div>
 
     <div class="checks">
@@ -123,10 +123,11 @@
       <label><input type="checkbox" id="noPvp"> No PvP gear</label>
       <label><input type="checkbox" id="noGems"> No gems</label>
       <label><input type="checkbox" id="noSets"> No set bonuses</label>
-      <label><input type="checkbox" id="jcGems"> JC gems</label>
       <label><input type="checkbox" id="noProf"> No professions</label>
       <label class="pala-only"><input type="checkbox" id="unhittable"> Unhittable (Holy Shield up)</label>
       <label class="pala-only"><input type="checkbox" id="unhittableNoHs"> Unhittable (no Holy Shield)</label>
+      <label class="pala-only"><input type="checkbox" id="maxBlockValue"> Max block value (also tick Unhittable to require the block cap first)</label>
+      <label class="pala-only"><input type="checkbox" id="sealGlyph" checked> Glyph of Seal of Corruption (+10 expertise)</label>
       <label class="dk-only"><input type="checkbox" id="unhittableDk"> Unhittable (avoidance cap)</label>
       <label><input type="checkbox" id="cott"> Chill of the Throne (-20% dodge)</label>
     </div>
@@ -166,8 +167,9 @@ const resolvers = new Map();
 let nextId = 1;
 let readyCount = 0;
 
+let APP_VERSION = "dev";          // overwritten from version.json (build content-hash) before spawn
 function makeWorker() {
-  const slot = { w: new Worker("worker.js") };
+  const slot = { w: new Worker("worker.js?v=" + APP_VERSION) };
   slot.w.onmessage = (e) => {
     const m = e.data;
     if (m.type === "ready") {
@@ -196,7 +198,18 @@ function rpc(slot, msg) {
     slot.w.postMessage({ id, ...msg });
   });
 }
-for (let i = 0; i < POOL_SIZE; i++) pool.push(makeWorker());
+// Fetch the build version (a content hash written by build.py) UNCACHED, then spawn the worker
+// pool with ?v=<version>. worker.js reads that v and appends it to every py/bundle fetch, so the
+// whole app cache-busts automatically on each deploy. version.json is tiny (always cheap to
+// re-fetch); everything else stays cached within a version. Missing version.json (local dev) ->
+// APP_VERSION stays "dev".
+(async () => {
+  try {
+    const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) APP_VERSION = (await r.json()).v || APP_VERSION;
+  } catch (e) { /* no version.json -> dev */ }
+  for (let i = 0; i < POOL_SIZE; i++) pool.push(makeWorker());
+})();
 
 // races per class (DKs can be any race; paladins limited to 4). "Auto" = optimize.
 const RACE_LIST = {
@@ -208,7 +221,10 @@ function fillRaces() {
   const sel = $("race"), cur = sel.value, list = RACE_LIST[activeMod];
   sel.innerHTML = `<option value="auto">Auto (optimize race)</option>`
     + list.map(r => `<option value="${r}">${RACE_LABEL[r]}</option>`).join("");
-  sel.value = (cur === "auto" || list.includes(cur)) ? cur : "auto";
+  // Preserve an explicit race pick that's valid for this class; otherwise default to Draenei
+  // (+1% hit) for both paladin and DK. "auto" is intentionally NOT preserved across a class
+  // switch, so switching class lands on Draenei rather than carrying over the old Auto.
+  sel.value = list.includes(cur) ? cur : "draenei";
 }
 fillRaces();
 
@@ -381,12 +397,11 @@ function buildArgv() {
   a.push("--expertise", $("exp").value || "26");
   a.push("--avoid-weight", $("avoidW").value || "0");
   a.push("--threat-weight", $("threatW").value || "0");
-  a.push("--restarts", String(parseInt($("restarts").value || "20", 10)));
+  a.push("--restarts", String(parseInt($("restarts").value || "40", 10)));
   if ($("raidBuffs").checked) a.push("--raid-buffs");
   if ($("noPvp").checked) a.push("--no-pvp");
   if ($("noGems").checked) a.push("--no-gems");
   if ($("noSets").checked) a.push("--no-sets");
-  if ($("jcGems").checked) a.push("--jc-gems");
   if ($("noProf").checked) a.push("--no-professions");
   else {
     const profs = [...document.querySelectorAll("#profs .prof:checked")].map(i => i.value).slice(0, 2);
@@ -397,6 +412,8 @@ function buildArgv() {
   if (activeMod === "pala") {
     if ($("unhittable").checked || $("unhittableNoHs").checked) a.push("--unhittable");
     if ($("unhittableNoHs").checked) a.push("--bonus-block-pct", "0");
+    if ($("maxBlockValue").checked) a.push("--max-block-value");  // maximise block value; unhittable (if set) first
+    if (!$("sealGlyph").checked) a.push("--no-seal-glyph");        // glyph assumed on by default; uncheck to drop +10 exp
   } else {
     if ($("unhittableDk").checked) a.push("--unhittable");   // DK: avoidance cap (no block)
   }

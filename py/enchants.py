@@ -22,6 +22,7 @@ BS_SOCKETS = 2         # Blacksmithing adds a prismatic socket to gloves and bra
 # only in the secondary. These are the tank-relevant choices.
 FOODS = {
     "Dragonfin Filet (+40 str, +40 sta)":        {"stam": 40, "str": 40},         # 57367
+    "Blackened Dragonfin (+40 agi, +40 sta)":    {"stam": 40, "agi": 40},         # agi -> dodge + armor
     "Spiced Wyrm Burger (+40 hit, +40 sta)":     {"stam": 40, "hit_rating": 40},  # 57329
     "Rhinolicious Wormsteak (+40 exp, +40 sta)": {"stam": 40, "exp_rating": 40},  # 57356
 }

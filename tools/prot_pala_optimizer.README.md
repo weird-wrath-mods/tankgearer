@@ -81,6 +81,24 @@ Shield, use `--unhittable --bonus-block-pct 0` (the report and the web "Unhittab
 (no Holy Shield)" toggle do this). The block display is split into gear block + Holy
 Shield so the +30% is shown, not hidden, but counted exactly once.
 
+## --max-block-value: optimize for block value
+
+`--max-block-value` switches the objective from EH/survival to **maximal block value**
+(`GetShieldBlockValue` -- the flat reduction on every blocked hit). It is built for a
+block-value stacking build:
+
+- **Unhittable goals come first.** If `--unhittable` / `--unhittable-target` is also set,
+  the search satisfies the combat-table cap *before* it maximizes block value (the cap is a
+  hard constraint; block value is the objective among capped builds). Crit-immunity and the
+  hit floor stay hard as always. Without an unhittable goal it simply maximizes block value.
+- **Wider item pool.** It admits any item carrying block value that sits *outside* the Wrath
+  progression (older classic/TBC + untracked gear), so the search isn't limited to
+  Northrend/Wrath pieces -- e.g. block-value trinkets like Gnomeregan Auto-Blocker 600 or
+  Coren's Lucky Coin. The phase ceiling is still respected for tracked Wrath items (no
+  future-phase gear leaks into an earlier phase), and only the block-value-bearing subset of
+  the older catalog is admitted, which keeps the search tractable. In the web UI this is the
+  pala-only "Max block value (unhittable first)" toggle.
+
 ## The `prenaxx` phase
 
 `--phase prenaxx` is a sub-tier of pre-ULD: everything in phase 1 **except** what

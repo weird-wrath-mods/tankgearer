@@ -1,0 +1,123 @@
+==============================================================================
+ Blood DK Tank BiS - PHASE: PREULD  (source-gated)
+==============================================================================
+ Professions + food: professions=Jewelcrafting+Leatherworking
+ Enchants (optimized per slot):
+   head     Arcanum of the Stalwart Protector
+   shoulder Inscription of the Pinnacle (PvP)
+   back     Enchant Cloak - Mighty Armor
+   chest    Enchant Chest - Super Health
+   wrist    Fur Lining - Stamina
+   hands    Enchant Gloves - Major Agility
+   legs     Jormungar Leg Reinforcements
+   feet     Enchant Boots - Greater Fortitude
+ Tauren profile: BaseHP 8121, base stam 161/str 180/agi 108, hp x1.05
+   Race benefits (Tauren): +5% health
+   stam x1.051, str x1.081, body-armor x1.80, Frost Presence (+8% stam, -8% dmg taken)
+   +5% dodge, +25 def skill, +6 expertise, str->parry 0.25
+Slot     Item                              iLvl  Stam Armor Def Dge Pry Hit Exp Res Str
+------------------------------------------------------------------------------
+head     Titan-Forged Plate Helm of Triump  200   195  1821   0   0   0  44   0  59  74
+neck     Nexus War Champion Beads           226   124     0  28   0  34   0   0   0  63
+shoulder Abomination Shoulderblades         200   117  1681  38  40   0  28   0   0  53
+back     Platinum Mesh Cloak                213    84   154  38  37   0  32   0   0  41
+chest    Breastplate of Tormented Rage      213   150  2298  58  72   0  36   0   0  84
+wrist    Bracers of the Unholy Knight       213   102  1005  38  23  26   0   0   0  48
+hands    Valorous Scourgeborne Handguards   213   129  1436  50  40   4  38   0   0  57
+waist    Ablative Chitin Girdle             213   160  1293  47   0  47  37   0   0  74
+legs     Legplates of Sovereignty           226   171  2054  86   0  57   0  66   0  82
+feet     Icebane Treads                     213   162  1580   8   8   0   0   0   0   0
+finger   Gatekeeper                         213    84   448   0  41   0  28   0   0  43
+finger   Signet of the Impregnable Fortres  213    84     0  56   0   0  27  21   0  38
+trinket  Figurine - Monarch Crab            200   123     0   0  50   0   0   0   0   0
+trinket  Figurine - Ruby Hare               200   122     0   0   0   0   0   0   0   0
+mainhand Inevitable Defeat                  213   120     0   0   0   0   0  78   0 100
+relic    Sigil of the Unfaltering Knight    200     0     0  18   0   0   0   0   0   0
+------------------------------------------------------------------------------
+
+CONSTRAINTS
+  Hit           8.23%   (min 8.00%)        [OK ]
+  Expertise    26.13    (goal 26, soft)      [OK  ]
+  Crit immune   5.73%   (need 5.6%: def 4.95 + resil 0.78)  [OK ]
+              defense skill = 524  (540 = uncrittable by defense alone)
+
+AVOIDANCE (true diminishing returns; already balanced by the optimizer)
+  Dodge  23.57%   Parry  17.28%   Miss   9.28%   ->  Total  50.13%
+  char sheet (PRE-DR): Dodge  25.03%   Parry  20.18%   Miss   9.95%
+  (DK parry DR cap 47.0 < dodge cap 88.1, so optimal dodge > parry by design)
+
+SURVIVAL
+  Health            37,184
+  Armor             25,359   (60.39% physical mitigation vs lvl 83)
+  Effective HP     102,031   (HP x armor)
+  EH / (1-avoid)   127,622   (combined survival score)
+
+SET BONUSES: none active (individual items outscored completing a set;
+  tier proc bonuses are not scored - use --require-set SID:N to force one)
+
+GEMS (sockets matched for socket bonus where worthwhile)
+  head     Titan-Forged Plate Helm of Tri  M:Austere+R:Solid (no bonus)
+  neck     Nexus War Champion Beads        R:Solid (no bonus)
+  shoulder Abomination Shoulderblades      R:Solid (no bonus)
+  wrist    Bracers of the Unholy Knight    R:Solid (no bonus)
+  hands    Valorous Scourgeborne Handguar  B:Solid (bonus)
+  waist    Ablative Chitin Girdle          B:Solid+P:Solid (bonus)
+  feet     Icebane Treads                  R:Regal+Y:Enduring (bonus)
+  trinket  Figurine - Monarch Crab         B:Solid+Y:Solid (no bonus)
+  trinket  Figurine - Ruby Hare            R:Solid+R:Solid (no bonus)
+  Meta: Austere Earthsiege Diamond ACTIVE (1 red, 13 blue gems; needs >=1 red + >=2 blue) -> +32 stam +2% armor
+
+PROCS / USE EFFECTS (stat procs averaged into stats above; others informational)
+  trinket  Figurine - Monarch Crab         Figurine - Monarch Crab ~16%
+  trinket  Figurine - Ruby Hare            Ruby Hare
+  relic    Sigil of the Unfaltering Knigh  Icy Touch Defense Increase ~35%
+
+ALTERNATES (per-slot ranking with other slots fixed; % of BiS combined survival)
+  - if a not-quite-BiS item drops, anything in this list is a meaningful pickup.
+  head        BiS   Titan-Forged Plate Helm of Triumph      iL200
+  head        - 1.4%  Ground Tremor Helm                      iL200
+  head        -32.5%  Helm of the Ley-Guardian                iL187
+  neck        BiS   Nexus War Champion Beads                iL226
+  neck        - 0.1%  Boundless Ambition                      iL226
+  neck        - 0.5%  Titanium Earthguard Chain               iL200
+  shoulder    BiS   Abomination Shoulderblades              iL200
+  shoulder    -35.0%  Valorous Scourgeborne Pauldrons         iL213
+  shoulder    -35.0%  Pauldrons of Unnatural Death            iL213
+  back        BiS   Platinum Mesh Cloak                     iL213
+  back        - 0.7%  Cloak of Armed Strife                   iL200
+  back        - 1.1%  Deadly Gladiator's Cloak of Victory     iL213
+  chest       BiS   Breastplate of Tormented Rage           iL213
+  chest       - 1.4%  Sun-Emblazoned Chestplate               iL200
+  chest       -36.9%  Valorous Scourgeborne Chestguard        iL213
+  wrist       BiS   Bracers of the Unholy Knight            iL213
+  wrist       - 0.5%  Bracers of Dalaran's Parapets           iL213
+  wrist       - 0.9%  Bindings of the Hapless Prey            iL213
+  hands       BiS   Valorous Scourgeborne Handguards        iL213
+  hands       - 1.3%  Gauntlets of the Master                 iL200
+  hands       - 2.2%  Gauntlets of the Water Revenant         iL200
+  waist       BiS   Ablative Chitin Girdle                  iL213
+  waist       -38.3%  Deadly Gladiator's Girdle of Triumph    iL213
+  waist       -38.4%  Waistguard of Living Iron               iL200
+  legs        BiS   Legplates of Sovereignty                iL226
+  legs        - 3.6%  Deadly Gladiator's Dreadplate Legguard  iL213
+  legs        - 4.0%  Dragon Brood Legguards                  iL213
+  feet        BiS   Icebane Treads                          iL213
+  feet        - 2.0%  Rift Striders                           iL200
+  feet        - 2.1%  Sabatons of Endurance                   iL213
+  finger[0]   BiS   Gatekeeper                              iL213
+  finger[0]   - 1.3%  Deflection Band                         iL200
+  finger[0]   - 1.8%  Deadly Gladiator's Band of Victory      iL213
+  finger[1]   BiS   Signet of the Impregnable Fortress      iL213
+  finger[1]   - 1.9%  Deadly Gladiator's Band of Victory      iL213
+  finger[1]   -36.7%  Savage Titanium Ring                    iL187
+  trinket[0]  BiS   Figurine - Monarch Crab                 iL200
+  trinket[0]  - 0.8%  Essence of Gossamer                     iL200
+  trinket[0]  - 1.8%  Defender's Code                         iL213
+  trinket[1]  BiS   Figurine - Ruby Hare                    iL200
+  trinket[1]  - 0.4%  Essence of Gossamer                     iL200
+  trinket[1]  - 1.3%  Defender's Code                         iL213
+  mainhand    BiS   Inevitable Defeat                       iL213
+  mainhand    - 2.1%  The Jawbone                             iL213
+  mainhand    - 4.3%  Betrayer of Humanity                    iL226
+  relic       BiS   Sigil of the Unfaltering Knight         iL200
+
